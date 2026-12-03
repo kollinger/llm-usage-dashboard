@@ -8863,11 +8863,12 @@ async function pollGptAccountAuthChanges() {
     const authChanged = previousSignature !== null && previousSignature !== signature;
     if (!initialScanNeeded && !authChanged) return;
     prepareForcedGptAccountRefresh();
+    // Reload changed credentials without rewriting the file being watched.
     await readGptAccounts({
       sources: localSources.openCode,
       codexHomes,
       force: true,
-      refreshToken: true
+      refreshToken: false
     });
   })().finally(() => {
     gptAccountAuthWatchPending = null;
