@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 import crypto from "node:crypto";
 
 process.env.CODEX_LIVE_RATE_LIMITS = "false";
@@ -30,6 +31,7 @@ try {
   await assertWorkspaceIdentityIsolation();
   await assertOpenCodeCredentialVariants();
   await assertCodexAccountProfileDiscovery(tmp);
+  await assertCodexAuthWatcherRereadsWithoutRefreshing(tmp);
   await assertPerAccountQuotaProbes(tmp);
   await assertCodexIdentityGuard(tmp);
   await assertCodexCredentialRefresh(tmp);
@@ -37,6 +39,47 @@ try {
   await assertFrontendContract();
 } finally {
   await rm(tmp, { recursive: true, force: true });
+}
+
+async function assertCodexAuthWatcherRereadsWithoutRefreshing(tmpDir) {
+  const codexHome = path.join(tmpDir, "watched-codex-home");
+  const authFile = path.join(codexHome, "auth.json");
+  await mkdir(codexHome);
+  await writeFile(authFile, "synthetic-old-account");
+
+  const source = await readFile(path.join(rootDir, "server.js"), "utf8");
+  const watcher = source.match(/^async function pollGptAccountAuthChanges\(\) \{[^]*?^\}/m)?.[0];
+  assert.ok(watcher, "exercise the production watcher");
+  const scans = [];
+  const poll = runInNewContext(`${watcher}\npollGptAccountAuthChanges`, {
+    path,
+    DATA_DIR: tmpDir,
+    CODEX_HOMES: [codexHome],
+    CODEX_ACCOUNT_PROFILES_DIR: path.join(tmpDir, "codex-accounts"),
+    GPT_ACCOUNT_SCAN_CACHE_MS: 60_000,
+    gptAccountAuthWatchPending: null,
+    gptAccountAuthWatchSignature: null,
+    uniquePaths: (files) => files,
+    readSourceSettings: async () => ({ sources: [] }),
+    buildReaderSources: () => ({ openCode: [] }),
+    defaultCodexAccountHomes: () => [],
+    openCodeGptAccountAuthFiles: () => [],
+    gptAccountAuthFileSignature: _test.gptAccountAuthFileSignature,
+    readGptAccountRegistry: async () => ({ lastScannedAt: new Date().toISOString() }),
+    prepareForcedGptAccountRefresh() {},
+    async readGptAccounts({ force, refreshToken }) {
+      const account = await readFile(authFile, "utf8");
+      scans.push({ account, force, refreshToken: Boolean(refreshToken) });
+      if (refreshToken) await writeFile(authFile, `${account}-rotated`);
+    }
+  });
+
+  await poll();
+  await writeFile(authFile, "synthetic-replacement-account");
+  await poll();
+  await poll();
+  assert.deepEqual(scans, [{ account: "synthetic-replacement-account", force: true, refreshToken: false }],
+    "a switched login triggers one immediate re-scan without rewriting the watched credential");
 }
 
 async function assertCodexAccountProfileDiscovery(tmpDir) {
