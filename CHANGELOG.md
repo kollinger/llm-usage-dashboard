@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.13.1-preview.9 - 2026-12-08
+
+### Updated
+
+- Refresh the API pricing catalog with current models, token rates, context limits, and retirement notices, including GPT-6.2, Claude 5.5 and Fable 5.2, Gemini 4, and Kimi K3.
+- Use the December 8 ECB exchange rate and the November 22 Arena Text snapshot for the pricing comparison.
+- Show price and limit qualifications in each model's status. Leave Gemini usage without an identified model unpriced.
+
+### Versioning
+
+- Patch preview for a refresh of the existing pricing catalog and its reference data.
+
 ## 1.13.1-preview.8 - 2026-11-13
 
 ### Fixed
