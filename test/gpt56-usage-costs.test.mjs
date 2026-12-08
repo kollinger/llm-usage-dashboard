@@ -24,6 +24,9 @@ const terra = pricingModelForUsageModel("gpt-5.6-terra");
 const luna = pricingModelForUsageModel("gpt-5.6-luna");
 const gpt6Sol = pricingModelForUsageModel("gpt-6-sol");
 const gpt6Luna = pricingModelForUsageModel("gpt-6-luna");
+const gpt62Sol = pricingModelForUsageModel("gpt-6.2-sol");
+const latestModels = ["gpt-6.2-astra", "gpt-6.1-terra", "anthropic/claude-fable-5-2", "models/gemini-4-carbon", "kimi-k3.1-pro"]
+  .map((id) => pricingModelForUsageModel(id)?.model);
 const solAlias = pricingModelForUsageModel("gpt-5.6");
 const solBucketCost = estimateCost({
   inputTokens: 1_000_000,
@@ -96,6 +99,12 @@ JSON.stringify({
   luna: { model: luna?.model, input: luna?.inputUsd, cacheWrite: luna?.cacheWriteUsd, cached: luna?.cachedInputUsd, output: luna?.outputUsd },
   gpt6Sol: { model: gpt6Sol?.model, input: gpt6Sol?.inputUsd, cacheWrite: gpt6Sol?.cacheWriteUsd, cached: gpt6Sol?.cachedInputUsd, output: gpt6Sol?.outputUsd },
   gpt6Luna: { model: gpt6Luna?.model, input: gpt6Luna?.inputUsd, cacheWrite: gpt6Luna?.cacheWriteUsd, cached: gpt6Luna?.cachedInputUsd, output: gpt6Luna?.outputUsd },
+  gpt62Sol: { model: gpt62Sol?.model, input: gpt62Sol?.inputUsd, cacheWrite: gpt62Sol?.cacheWriteUsd, cached: gpt62Sol?.cachedInputUsd, output: gpt62Sol?.outputUsd },
+  latestModels,
+  geminiWithoutModel: estimateSourceCost({ id: "gemini", inputTokens: 1_000_000, outputTokens: 1_000_000 }),
+  tariffStatus: renderPricingStatus(gpt62Sol),
+  qwenCacheWrite: estimateCost({ cacheCreationInputTokens: 1_000_000 }, pricingModelForUsageModel("qwen4-max")),
+  mistralFloatingAlias: pricingModelForUsageModel("mistral-large-latest"),
   gpt6Scores: { sol: modelBenchmarkScores["GPT-6 Sol"], luna: modelBenchmarkScores["GPT-6 Luna"] },
   solAlias: solAlias?.model,
   solBucketUsd: solBucketCost.usd,
@@ -112,14 +121,21 @@ JSON.stringify({
   { filename: appPath }
 ));
 
-assert.deepEqual(uiResult.sol, { model: "GPT-5.6 Sol", input: 4, cacheWrite: 5, cached: 0.4, output: 20 });
+assert.deepEqual(uiResult.sol, { model: "GPT-5.6 Sol", input: 5, cacheWrite: 6.25, cached: 0.5, output: 30 });
 assert.deepEqual(uiResult.terra, { model: "GPT-5.6 Terra", input: 2, cacheWrite: 2.5, cached: 0.2, output: 12 });
 assert.deepEqual(uiResult.luna, { model: "GPT-5.6 Luna", input: 0.2, cacheWrite: 0.25, cached: 0.02, output: 1.2 });
 assert.deepEqual(uiResult.gpt6Sol, { model: "GPT-6 Sol", input: 2, cacheWrite: 2.5, cached: 0.2, output: 10 });
 assert.deepEqual(uiResult.gpt6Luna, { model: "GPT-6 Luna", input: 0.1, cacheWrite: 0.125, cached: 0.01, output: 0.5 });
-assert.deepEqual(uiResult.gpt6Scores, { sol: null, luna: null });
+assert.deepEqual(uiResult.gpt62Sol, { model: "GPT-6.2 Sol", input: 2, cacheWrite: 2.5, cached: 0.1, output: 10 });
+assert.deepEqual(uiResult.latestModels, ["GPT-6.2 Astra", "GPT-6.1 Terra", "Claude Fable 5.2", "Gemini 4 Carbon", "Kimi K3.1 Pro"]);
+assert.deepEqual(uiResult.geminiWithoutModel, { eur: 0, estimatedSources: [], unsupportedSources: ["gemini"] });
+assert.match(uiResult.tariffStatus, /<details><summary>[^<]+<\/summary><small>Short-context Standard API rates/);
+assert.deepEqual(uiResult.qwenCacheWrite, { usd: 0, eur: null, costed: false });
+assert.equal(uiResult.mistralFloatingAlias, null);
+assert.equal(uiResult.gpt6Scores.sol.testedModel, "GPT-6 Sol (Max)");
+assert.equal(uiResult.gpt6Scores.luna.testedModel, "GPT-6 Luna (Max)");
 assert.equal(uiResult.solAlias, "GPT-5.6 Sol");
-assert.equal(uiResult.solBucketUsd, 29.4);
+assert.equal(uiResult.solBucketUsd, 41.75);
 assert.equal(uiResult.usedModelCostStatus, "complete");
 assert.deepEqual(uiResult.modelEfforts, [
   { model: "gpt-5.6-sol", efforts: ["xhigh", "max"] },

@@ -330,11 +330,11 @@ const providerBrandAliases = new Map([
   ["local", "local"]
 ]);
 
-const USD_PER_EUR = 1.1298;
-const FX_DATE = "2026-10-01";
-const PRICING_DATE = "2026-10-01";
-const BENCHMARK_DATE = "2026-09-13";
-const PRICING_CATALOG_VERSION = "2026.10.01.2";
+const USD_PER_EUR = 1.0846;
+const FX_DATE = "2026-12-08";
+const PRICING_DATE = "2026-12-08";
+const BENCHMARK_DATE = "2026-11-22";
+const PRICING_CATALOG_VERSION = "2026.12.08.1";
 const PRICING_MAX_AGE_DAYS = 45;
 const MILLION = 1_000_000;
 const CHART_TICK_BASES = [1, 2.5, 5, 10];
@@ -703,6 +703,52 @@ const DIAGNOSTIC_ISSUE_STATUSES = new Set([
 const pricingModels = [
   {
     provider: "OpenAI",
+    model: "GPT-6.2 Astra",
+    aliases: [
+      "gpt-6.2-astra"
+    ],
+    region: "API/Codex",
+    inputUsd: 8,
+    cacheWriteUsd: 10,
+    cachedInputUsd: 0.4,
+    outputUsd: 40,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1050000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "OpenAI",
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Short-context Standard API rates with 30-minute cache writes. 12-hour writes cost $20/1M. Above 272K input tokens, input/cache rates double and output is 1.5x for the full request."
+  },
+  {
+    provider: "OpenAI",
+    model: "GPT-6.2 Sol",
+    aliases: [
+      "gpt-6.2-sol"
+    ],
+    region: "API/Codex",
+    inputUsd: 2,
+    cacheWriteUsd: 2.5,
+    cachedInputUsd: 0.1,
+    outputUsd: 10,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1050000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "OpenAI",
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Short-context Standard API rates with 30-minute cache writes. 12-hour writes cost $5/1M. Above 272K input tokens, input/cache rates double and output is 1.5x for the full request."
+  },
+  {
+    provider: "OpenAI",
     model: "GPT-6 Astra",
     aliases: [
       "gpt-6-astra"
@@ -721,7 +767,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "OpenAI",
     sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6-astra",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Over 272K input tokens: 2x input/cache rates and 1.5x output for the full request."
   },
   {
@@ -734,10 +780,10 @@ const pricingModels = [
       "gpt-5-6"
     ],
     region: "API/Codex",
-    inputUsd: 4,
-    cacheWriteUsd: 5,
-    cachedInputUsd: 0.4,
-    outputUsd: 20,
+    inputUsd: 5,
+    cacheWriteUsd: 6.25,
+    cachedInputUsd: 0.5,
+    outputUsd: 30,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
@@ -746,8 +792,9 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/models/compare",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Current Standard rates after the promotion ended November 30, 2026. Above 272K input tokens, input is 2x and output is 1.5x. The cache write rate is for 30 minutes."
   },
   {
     provider: "OpenAI",
@@ -771,7 +818,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "OpenAI",
     sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6-sol",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Over 272K input tokens: 2x input/cache rates and 1.5x output for the full request. Batch and Flex are 50% of Standard rates."
   },
   {
@@ -795,8 +842,31 @@ const pricingModels = [
     limitStatus: "official",
     source: "OpenAI",
     sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-    sourceReviewDate: "2026-10-01",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Over 272K input tokens: 2x input/cache rates and 1.5x output for the full request. Fast is 2x Standard; Batch and Flex are 50% of Standard rates."
+  },
+  {
+    provider: "OpenAI",
+    model: "GPT-6.1 Terra",
+    aliases: [
+      "gpt-6.1-terra"
+    ],
+    region: "API/Codex",
+    inputUsd: 1,
+    cacheWriteUsd: 1.25,
+    cachedInputUsd: 0.05,
+    outputUsd: 5,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1050000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "OpenAI",
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Short-context Standard API rates with 30-minute cache writes. 12-hour writes cost $2.50/1M. Above 272K input tokens, input/cache rates double and output is 1.5x for the full request."
   },
   {
     provider: "OpenAI",
@@ -820,7 +890,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "OpenAI",
     sourceUrl: "https://developers.openai.com/api/docs/models/gpt-6-luna",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Over 272K input tokens: 2x input/cache rates and 1.5x output for the full request. Batch and Flex are 50% of Standard rates."
   },
   {
@@ -843,8 +913,8 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/models/compare",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "OpenAI",
@@ -866,14 +936,15 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/models/compare",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "OpenAI",
     model: "GPT-5.5",
     aliases: [
       "gpt-5.5",
+      "gpt-5.5-2026-04-23",
       "gpt-5-5"
     ],
     region: "API/Codex",
@@ -884,18 +955,19 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
+    contextTokens: 1050000,
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.5",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "OpenAI",
     model: "GPT-5.5 Pro",
     aliases: [
       "gpt-5.5-pro",
+      "gpt-5.5-pro-2026-04-23",
       "gpt-5-5-pro"
     ],
     region: "API/Codex",
@@ -906,12 +978,12 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
+    contextTokens: 1050000,
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-10-01",
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.5-pro",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Cached inputs receive no discount and use the normal input rate."
   },
   {
@@ -919,6 +991,7 @@ const pricingModels = [
     model: "GPT-5.4",
     aliases: [
       "gpt-5.4",
+      "gpt-5.4-2026-03-05",
       "gpt-5-4"
     ],
     region: "API/Codex",
@@ -929,18 +1002,19 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
-    maxOutputTokens: 64000,
+    contextTokens: 1050000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.4",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "OpenAI",
     model: "GPT-5.4 Pro",
     aliases: [
       "gpt-5.4-pro",
+      "gpt-5.4-pro-2026-03-05",
       "gpt-5-4-pro"
     ],
     region: "API/Codex",
@@ -951,12 +1025,12 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
+    contextTokens: 1050000,
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-10-01",
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-pro",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Cached inputs receive no discount and use the normal input rate."
   },
   {
@@ -964,6 +1038,7 @@ const pricingModels = [
     model: "GPT-5.4 Mini",
     aliases: [
       "gpt-5.4-mini",
+      "gpt-5.4-mini-2026-03-17",
       "gpt-5-4-mini"
     ],
     region: "Codex",
@@ -974,18 +1049,19 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
-    maxOutputTokens: 64000,
+    contextTokens: 400000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI Codex",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "OpenAI",
     model: "GPT-5.4 Nano",
     aliases: [
       "gpt-5.4-nano",
+      "gpt-5.4-nano-2026-03-17",
       "gpt-5-4-nano"
     ],
     region: "API/Codex",
@@ -995,13 +1071,14 @@ const pricingModels = [
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
-    contextTokens: 1000000,
-    maxOutputTokens: 64000,
+    availability: "deprecated",
+    contextTokens: 400000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "API shutdown is scheduled for April 1, 2027."
   },
   {
     provider: "OpenAI",
@@ -1018,13 +1095,14 @@ const pricingModels = [
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
+    availability: "deprecated",
     contextTokens: 400000,
-    maxOutputTokens: 64000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI Codex",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.3-codex",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "API shutdown is scheduled for April 1, 2027."
   },
   {
     provider: "OpenAI",
@@ -1035,25 +1113,27 @@ const pricingModels = [
       "codex-spark"
     ],
     region: "Codex Spark",
-    inputUsd: 1.75,
-    cachedInputUsd: 0.175,
-    outputUsd: 14,
+    inputUsd: null,
+    cachedInputUsd: null,
+    outputUsd: null,
     currency: "USD",
     unit: "1M tokens",
-    priceStatus: "official",
-    availability: "ga",
-    contextTokens: 400000,
-    maxOutputTokens: 64000,
+    priceStatus: "unknown",
+    availability: "deprecated",
+    contextTokens: 128000,
+    maxOutputTokens: null,
     limitStatus: "official",
     source: "OpenAI Codex",
-    sourceUrl: "https://openai.com/blog/introducing-gpt-5-3-codex-spark/",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://learn.chatgpt.com/docs/models#deprecated-codex-models",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Research preview retired on September 14, 2026. OpenAI documented a 128K context window and did not publish a Standard API token tariff."
   },
   {
     provider: "OpenAI",
     model: "GPT-5.2",
     aliases: [
       "gpt-5.2",
+      "gpt-5.2-2025-12-11",
       "gpt-5-2"
     ],
     region: "Legacy",
@@ -1065,11 +1145,60 @@ const pricingModels = [
     priceStatus: "official",
     availability: "ga",
     contextTokens: 400000,
-    maxOutputTokens: 64000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "OpenAI",
-    sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://developers.openai.com/api/docs/models/gpt-5.2",
+    sourceReviewDate: "2026-12-08"
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Fable 5.2",
+    aliases: [
+      "claude-fable-5-2",
+      "global.anthropic.claude-fable-5-2"
+    ],
+    region: "Global",
+    inputUsd: 8,
+    cacheWriteUsd: 10,
+    cachedInputUsd: 0.2,
+    outputUsd: 40,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $16/MTok. Fast mode is 2x Standard."
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Fable 5.1",
+    aliases: [
+      "claude-fable-5-1",
+      "anthropic.claude-fable-5-1",
+      "global.anthropic.claude-fable-5-1"
+    ],
+    region: "Global",
+    inputUsd: 10,
+    cacheWriteUsd: 12.5,
+    cachedInputUsd: 0.25,
+    outputUsd: 50,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $20/MTok."
   },
   {
     provider: "Anthropic",
@@ -1091,8 +1220,57 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "Anthropic",
-    sourceUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08"
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Mythos 5.2",
+    aliases: [
+      "claude-mythos-5-2",
+      "global.anthropic.claude-mythos-5-2"
+    ],
+    region: "Limited availability",
+    inputUsd: 8,
+    cacheWriteUsd: 10,
+    cachedInputUsd: 0.2,
+    outputUsd: 40,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "preview",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Restricted access. 1h cache writes: $16/MTok. Fast mode is 2x Standard."
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Mythos 5.1",
+    aliases: [
+      "claude-mythos-5-1",
+      "anthropic.claude-mythos-5-1",
+      "global.anthropic.claude-mythos-5-1"
+    ],
+    region: "Limited availability",
+    inputUsd: 10,
+    cacheWriteUsd: 12.5,
+    cachedInputUsd: 0.25,
+    outputUsd: 50,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "preview",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Restricted access. 1h cache writes: $20/MTok."
   },
   {
     provider: "Anthropic",
@@ -1114,9 +1292,58 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "Anthropic",
-    sourceUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Invitation-only Project Glasswing model with Fable 5 specs and pricing."
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Opus 5.5",
+    aliases: [
+      "claude-opus-5-5",
+      "anthropic.claude-opus-5-5"
+    ],
+    region: "Global",
+    inputUsd: 4,
+    cacheWriteUsd: 5,
+    cachedInputUsd: 0.2,
+    outputUsd: 20,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $8/MTok. Fast mode is 2x Standard."
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Opus 5",
+    aliases: [
+      "claude-opus-5",
+      "anthropic.claude-opus-5",
+      "global.anthropic.claude-opus-5"
+    ],
+    region: "Global",
+    inputUsd: 5,
+    cacheWriteUsd: 6.25,
+    cachedInputUsd: 0.5,
+    outputUsd: 25,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $10/MTok. Preview Fast mode is 2x Standard."
   },
   {
     provider: "Anthropic",
@@ -1141,8 +1368,58 @@ const pricingModels = [
     maxOutputTokens: 128000,
     limitStatus: "official",
     source: "Anthropic",
-    sourceUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08"
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Opus 4.5",
+    aliases: [
+      "claude-opus-4-5",
+      "claude-opus-4-5-20251101",
+      "global.anthropic.claude-opus-4-5-20251101-v1:0",
+      "claude-opus-4-5@20251101"
+    ],
+    region: "Global",
+    inputUsd: 5,
+    cacheWriteUsd: 6.25,
+    cachedInputUsd: 0.5,
+    outputUsd: 25,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "deprecated",
+    contextTokens: 200000,
+    maxOutputTokens: 64000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $10/MTok. Claude API retirement is scheduled for January 22, 2027."
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Sonnet 5.5",
+    aliases: [
+      "claude-sonnet-5-5",
+      "anthropic.claude-sonnet-5-5"
+    ],
+    region: "Global",
+    inputUsd: 2,
+    cacheWriteUsd: 2.5,
+    cachedInputUsd: 0.1,
+    outputUsd: 10,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "First-party global standard rates. 1h cache writes: $4/MTok."
   },
   {
     provider: "Anthropic",
@@ -1166,7 +1443,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Anthropic",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "Current first-party global API rates. US-only inference carries a 1.1x multiplier."
   },
   {
@@ -1189,11 +1466,35 @@ const pricingModels = [
     priceStatus: "official",
     availability: "ga",
     contextTokens: 1000000,
-    maxOutputTokens: 64000,
+    maxOutputTokens: 128000,
     limitStatus: "official",
     source: "Anthropic",
-    sourceUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08"
+  },
+  {
+    provider: "Anthropic",
+    model: "Claude Haiku 5.5",
+    aliases: [
+      "claude-haiku-5-5",
+      "anthropic.claude-haiku-5-5"
+    ],
+    region: "Global <=100k",
+    inputUsd: 0.1,
+    cacheWriteUsd: 0.125,
+    cachedInputUsd: 0.01,
+    outputUsd: 0.5,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard rates for prompts up to 100K input tokens. Above 100K, per MTok: $0.50 input, $0.05 cache read, $0.625 5m cache write and $2.50 output. 1h cache writes are $0.20/MTok up to 100K and $1.00/MTok above 100K."
   },
   {
     provider: "Anthropic",
@@ -1216,8 +1517,188 @@ const pricingModels = [
     maxOutputTokens: 64000,
     limitStatus: "official",
     source: "Anthropic",
-    sourceUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+    sourceReviewDate: "2026-12-08"
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K3.1 Pro",
+    aliases: [
+      "kimi-k3.1-pro"
+    ],
+    region: "International API",
+    inputUsd: 2,
+    cacheWriteUsd: 2,
+    cachedInputUsd: 0.2,
+    outputUsd: 10,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 1048576,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The listed cache-write rate is for 5 minutes, with a 4 USD/1M rate for 1 hour. Default output limit is 131,072 tokens within the shared context window."
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K3.1 Pro Highspeed",
+    aliases: [
+      "kimi-k3.1-pro-highspeed"
+    ],
+    region: "International API",
+    inputUsd: 4,
+    cacheWriteUsd: 4,
+    cachedInputUsd: 0.2,
+    outputUsd: 20,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 1048576,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The listed cache-write rate is for 5 minutes, with a 8 USD/1M rate for 1 hour. Default output limit is 131,072 tokens within the shared context window."
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K3",
+    aliases: [
+      "kimi-k3"
+    ],
+    region: "International API",
+    inputUsd: 3,
+    cacheWriteUsd: 3,
+    cachedInputUsd: 0.3,
+    outputUsd: 15,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 1048576,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The listed cache-write rate is for 5 minutes, with a 6 USD/1M rate for 1 hour. Default output limit is 131,072 tokens within the shared context window."
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K2.7 Code",
+    aliases: [
+      "kimi-k2.7-code"
+    ],
+    region: "International API",
+    inputUsd: 0.95,
+    cachedInputUsd: 0.19,
+    outputUsd: 4,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "deprecated",
+    contextTokens: 262144,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Closed to new users since October 31, 2026. The provider plans to retire the K2 series at the end of December 2026."
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K2.7 Code Highspeed",
+    aliases: [
+      "kimi-k2.7-code-highspeed"
+    ],
+    region: "International API",
+    inputUsd: 1.9,
+    cachedInputUsd: 0.38,
+    outputUsd: 8,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "deprecated",
+    contextTokens: 262144,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Closed to new users since October 31, 2026. The provider plans to retire the K2 series at the end of December 2026."
+  },
+  {
+    provider: "Kimi",
+    model: "Kimi K2.6",
+    aliases: [
+      "kimi-k2.6"
+    ],
+    region: "International API",
+    inputUsd: 0.95,
+    cachedInputUsd: 0.16,
+    outputUsd: 4,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "deprecated",
+    contextTokens: 262144,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "Moonshot AI",
+    sourceUrl: "https://platform.kimi.ai/docs/pricing/chat",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Closed to new users since October 31, 2026. The provider plans to retire the K2 series at the end of December 2026."
+  },
+  {
+    provider: "MiniMax",
+    model: "MiniMax M4",
+    aliases: [
+      "minimax-m4"
+    ],
+    region: "Standard",
+    inputUsd: 0.8,
+    cachedInputUsd: 0.05,
+    outputUsd: 3.1,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "MiniMax",
+    sourceUrl: "https://platform.minimax.io/docs/pricing/overview",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "MiniMax",
+    model: "MiniMax M3.1 Flash",
+    aliases: [
+      "minimax-m3.1-flash",
+      "minimax-m3-1-flash"
+    ],
+    region: "Standard",
+    inputUsd: 0.15,
+    cachedInputUsd: 0.015,
+    outputUsd: 0.6,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "MiniMax",
+    sourceUrl: "https://platform.minimax.io/docs/pricing/overview",
+    sourceReviewDate: "2026-12-08",
+    china: true
   },
   {
     provider: "MiniMax",
@@ -1225,7 +1706,7 @@ const pricingModels = [
     aliases: [
       "minimax-m3"
     ],
-    region: "<=512k permanent 50% off",
+    region: "Standard, ≤512k input",
     inputUsd: 0.3,
     cachedInputUsd: 0.06,
     outputUsd: 1.2,
@@ -1233,13 +1714,106 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 512000,
+    contextTokens: 1000000,
     maxOutputTokens: null,
     limitStatus: "official",
     source: "MiniMax",
-    sourceUrl: "https://platform.minimax.io/docs/guides/pricing-paygo",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://platform.minimax.io/docs/pricing/overview",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Legacy model. Above 512k input tokens: $0.60 input, $0.12 cached input, and $2.40 output per 1M tokens.",
     china: true
+  },
+  {
+    provider: "Google",
+    model: "Gemini 4 Carbon",
+    aliases: [
+      "gemini-4-carbon",
+      "models/gemini-4-carbon"
+    ],
+    region: "Standard",
+    inputUsd: 4,
+    cachedInputUsd: 0.2,
+    outputUsd: 20,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard rates effective December 1, 2026. Implicit cache only. Max output is 65,536 tokens synchronously, with up to 1,048,576 tokens using long decode."
+  },
+  {
+    provider: "Google",
+    model: "Gemini 4 Neon",
+    aliases: [
+      "gemini-4-neon",
+      "models/gemini-4-neon"
+    ],
+    region: "Standard",
+    inputUsd: 3,
+    cachedInputUsd: 0.15,
+    outputUsd: 15,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Implicit cache only. Max output is 65,536 tokens synchronously, with up to 1,048,576 tokens using long decode."
+  },
+  {
+    provider: "Google",
+    model: "Gemini 4 Hydrogen",
+    aliases: [
+      "gemini-4-hydrogen",
+      "models/gemini-4-hydrogen"
+    ],
+    region: "Standard",
+    inputUsd: 1.5,
+    cachedInputUsd: 0.075,
+    outputUsd: 7.5,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Implicit cache only. Max output is 65,536 tokens synchronously, with up to 1,048,576 tokens using long decode."
+  },
+  {
+    provider: "Google",
+    model: "Gemini 4 Argon",
+    aliases: [
+      "gemini-4-argon",
+      "models/gemini-4-argon"
+    ],
+    region: "Standard",
+    inputUsd: 4,
+    cachedInputUsd: 0.2,
+    outputUsd: 20,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "deprecated",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard rates effective December 1, 2026. Calls route to Gemini 4 Carbon at the same rates from December 15, 2026. Implicit cache only. Max output is 65,536 tokens synchronously, with up to 1,048,576 tokens using long decode."
   },
   {
     provider: "Google",
@@ -1256,13 +1830,13 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: null,
-    maxOutputTokens: null,
-    limitStatus: "unknown",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
     source: "Google",
-    sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceReviewDate: "2026-09-25",
-    sourceNotes: "Standard paid-tier pricing through December 31, 2026; Google lists higher rates from January 1, 2027."
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Paid-tier rates through December 31, 2026. Starting January 1, 2027: $1.50 input, $0.15 cached input and $7.50 output per MTok."
   },
   {
     provider: "Google",
@@ -1278,21 +1852,69 @@ const pricingModels = [
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
-    contextTokens: null,
-    maxOutputTokens: null,
-    limitStatus: "unknown",
+    availability: "deprecated",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
     source: "Google",
-    sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceReviewDate: "2026-09-25",
-    sourceNotes: "Standard paid-tier pricing through December 31, 2026; Google lists higher rates from January 1, 2027."
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "API calls now route to Gemini 3.8 Flash. Paid-tier rates through December 31, 2026. Starting January 1, 2027: $1.50 input, $0.15 cached input and $7.50 output per MTok."
+  },
+  {
+    provider: "Google",
+    model: "Gemini 3.6 Flash",
+    aliases: [
+      "gemini-3.6-flash",
+      "models/gemini-3.6-flash"
+    ],
+    region: "Standard through 2026-12-31",
+    inputUsd: 0.75,
+    cachedInputUsd: 0.075,
+    outputUsd: 3.75,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Paid-tier rates through December 31, 2026. Starting January 1, 2027: $1.50 input, $0.15 cached input and $7.50 output per MTok."
+  },
+  {
+    provider: "Google",
+    model: "Gemini 3.5 Flash-Lite",
+    aliases: [
+      "gemini-3.5-flash-lite",
+      "models/gemini-3.5-flash-lite"
+    ],
+    region: "Standard",
+    inputUsd: 0.3,
+    cachedInputUsd: 0.03,
+    outputUsd: 2.5,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1048576,
+    maxOutputTokens: 65536,
+    limitStatus: "official",
+    source: "Google",
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard paid-tier token rates. Explicit cache storage is priced separately."
   },
   {
     provider: "Google",
     model: "Gemini 3.1 Pro Preview",
     aliases: [
       "gemini-3.1-pro-preview",
-      "models/gemini-3.1-pro-preview"
+      "models/gemini-3.1-pro-preview",
+      "gemini-3.1-pro-preview-customtools",
+      "models/gemini-3.1-pro-preview-customtools"
     ],
     region: "<=200k",
     inputUsd: 2,
@@ -1302,35 +1924,36 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "preview",
-    contextTokens: 1000000,
+    contextTokens: 1048576,
     maxOutputTokens: 65536,
     limitStatus: "official",
     source: "Google",
-    sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard rates for prompts up to 200K tokens. Above 200K, per MTok: $4 input, $0.40 cached input and $18 output. Explicit cache storage is priced separately."
   },
   {
     provider: "Google",
     model: "Gemini 3.5 Flash",
     aliases: [
       "gemini-3.5-flash",
-      "models/gemini-3.5-flash",
-      "gemini-flash-latest"
+      "models/gemini-3.5-flash"
     ],
-    region: "Standard",
+    region: "Historical",
     inputUsd: 1.5,
     cachedInputUsd: 0.15,
     outputUsd: 9,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
+    availability: "deprecated",
     contextTokens: 1000000,
     maxOutputTokens: 65536,
     limitStatus: "official",
     source: "Google",
-    sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://aistudio.google.com/docs/deprecations#gemini-3-models",
+    sourceReviewDate: "2026-09-25",
+    sourceNotes: "Historical standard rates. New API calls to this endpoint route to Gemini 3.6 Flash."
   },
   {
     provider: "Google",
@@ -1347,18 +1970,20 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 1000000,
+    contextTokens: 1048576,
     maxOutputTokens: 65536,
     limitStatus: "official",
     source: "Google",
-    sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Standard text, image and video input rates. Audio input is $0.50/MTok and cached audio input is $0.05/MTok. Google lists shutdown for May 7, 2027."
   },
   {
     provider: "DeepSeek",
     model: "DeepSeek V4 Pro",
     aliases: [
-      "deepseek-v4-pro"
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-0813"
     ],
     region: "API",
     inputUsd: 1.32,
@@ -1373,8 +1998,8 @@ const pricingModels = [
     limitStatus: "official",
     source: "DeepSeek",
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    sourceReviewDate: "2026-09-25",
-    sourceNotes: "Peak rates. DeepSeek documents half-price off-peak billing outside weekday 01:00–04:00 and 06:00–10:00 UTC.",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Peak rates for V4-Pro-0813. Off-peak rates are half price outside 01:00–04:00 and 06:00–10:00 UTC on weekdays. Chinese public holidays are off-peak.",
     china: true
   },
   {
@@ -1384,6 +2009,7 @@ const pricingModels = [
       "deepseek-flash",
       "deepseek-v4.1-flash",
       "deepseek-v4-1-flash",
+      "deepseek-v4.1-flash-1017",
       "deepseek-v4-flash",
       "deepseek-v4-flash-vision-exp"
     ],
@@ -1400,8 +2026,32 @@ const pricingModels = [
     limitStatus: "official",
     source: "DeepSeek",
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    sourceReviewDate: "2026-09-25",
-    sourceNotes: "Peak rates. Legacy DeepSeek V4 Flash requests are served and billed as V4.1 Flash; off-peak rates are 50% lower.",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Peak rates for V4.1-Flash-1017. Legacy V4 Flash IDs route to this version. Off-peak rates are half price, including all day on Chinese public holidays.",
+    china: true
+  },
+  {
+    provider: "Alibaba",
+    model: "Qwen4-Max",
+    aliases: [
+      "qwen4-max"
+    ],
+    region: "Global (Frankfurt)",
+    inputUsd: 1.413,
+    cacheWriteUsd: null,
+    cachedInputUsd: null,
+    outputUsd: 4.24,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 262144,
+    limitStatus: "official",
+    source: "Alibaba",
+    sourceUrl: "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Maximum output is 131,072 tokens without thinking and 262,144 tokens including thinking. Exact cache rates depend on cache mode and TTL.",
     china: true
   },
   {
@@ -1412,21 +2062,22 @@ const pricingModels = [
       "qwen3-8-max",
       "qwen3.8-max-0902"
     ],
-    region: "Global <=1M",
+    region: "Global (Frankfurt), explicit cache",
     inputUsd: 1.65,
     cacheWriteUsd: 2.063,
-    cachedInputUsd: 0.165,
+    cachedInputUsd: 0.137,
     outputUsd: 4.951,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
     contextTokens: 1000000,
-    maxOutputTokens: null,
+    maxOutputTokens: 131072,
     limitStatus: "official",
     source: "Alibaba",
-    sourceUrl: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The displayed cache rates use explicit caching. Implicit cache reads cost $0.206 per 1M tokens in Frankfurt.",
     china: true
   },
   {
@@ -1438,7 +2089,7 @@ const pricingModels = [
       "qwen3.7-max-2026-06-08",
       "qwen3.7-max-2026-05-20"
     ],
-    region: "Global <=1M",
+    region: "Global (Frankfurt), explicit cache",
     inputUsd: 1.65,
     cacheWriteUsd: 2.063,
     cachedInputUsd: 0.165,
@@ -1452,7 +2103,8 @@ const pricingModels = [
     limitStatus: "official",
     source: "Alibaba",
     sourceUrl: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "Uses explicit cache pricing under Alibaba’s standard 125% creation and 10% read rules.",
     china: true
   },
   {
@@ -1504,6 +2156,98 @@ const pricingModels = [
   },
   {
     provider: "Z.AI",
+    model: "GLM-5.4",
+    aliases: [
+      "glm-5.4",
+      "glm-5-4"
+    ],
+    region: "Global",
+    inputUsd: 1.4,
+    cachedInputUsd: 0.26,
+    outputUsd: 4.4,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Z.AI",
+    sourceUrl: "https://docs.z.ai/guides/overview/pricing",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "Z.AI",
+    model: "GLM-5.3",
+    aliases: [
+      "glm-5.3",
+      "glm-5-3"
+    ],
+    region: "Global",
+    inputUsd: 1.4,
+    cachedInputUsd: 0.26,
+    outputUsd: 4.4,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Z.AI",
+    sourceUrl: "https://docs.z.ai/guides/overview/pricing",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "Z.AI",
+    model: "GLM-5.3-Flash",
+    aliases: [
+      "glm-5.3-flash",
+      "glm-5-3-flash"
+    ],
+    region: "Global",
+    inputUsd: 0.15,
+    cachedInputUsd: 0.03,
+    outputUsd: 0.5,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Z.AI",
+    sourceUrl: "https://docs.z.ai/guides/overview/pricing",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "Z.AI",
+    model: "GLM-5.3-FlashX",
+    aliases: [
+      "glm-5.3-flashx",
+      "glm-5-3-flashx"
+    ],
+    region: "Global",
+    inputUsd: 0.37,
+    cachedInputUsd: 0.075,
+    outputUsd: 1.25,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 128000,
+    limitStatus: "official",
+    source: "Z.AI",
+    sourceUrl: "https://docs.z.ai/guides/overview/pricing",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "Z.AI",
     model: "GLM-5.2",
     aliases: [
       "glm-5.2",
@@ -1522,7 +2266,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1545,7 +2289,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1567,7 +2311,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1589,7 +2333,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1612,7 +2356,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1635,7 +2379,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1658,7 +2402,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1704,7 +2448,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1727,7 +2471,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1750,7 +2494,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1773,7 +2517,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1796,7 +2540,7 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1807,7 +2551,7 @@ const pricingModels = [
     ],
     region: "Global",
     inputUsd: 0.1,
-    cachedInputUsd: 0.1,
+    cachedInputUsd: null,
     outputUsd: 0.1,
     currency: "USD",
     unit: "1M tokens",
@@ -1818,7 +2562,55 @@ const pricingModels = [
     limitStatus: "official",
     source: "Z.AI",
     sourceUrl: "https://docs.z.ai/guides/overview/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceReviewDate: "2026-12-08",
+    china: true
+  },
+  {
+    provider: "StepFun",
+    model: "step-5",
+    aliases: [
+      "step-5"
+    ],
+    region: "API",
+    inputUsd: 1,
+    cacheWriteUsd: 1,
+    cachedInputUsd: 0.1,
+    outputUsd: 2.7,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: 64000,
+    limitStatus: "official",
+    source: "StepFun",
+    sourceUrl: "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The uncached input rate includes cache writes. The output rate includes reasoning tokens.",
+    china: true
+  },
+  {
+    provider: "StepFun",
+    model: "step-5-preview",
+    aliases: [
+      "step-5-preview"
+    ],
+    region: "API",
+    inputUsd: 1,
+    cacheWriteUsd: 1,
+    cachedInputUsd: 0.1,
+    outputUsd: 2.7,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "preview",
+    contextTokens: 1000000,
+    maxOutputTokens: 64000,
+    limitStatus: "official",
+    source: "StepFun",
+    sourceUrl: "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "The uncached input rate includes cache writes. The output rate includes reasoning tokens.",
     china: true
   },
   {
@@ -1836,12 +2628,12 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 128000,
+    contextTokens: 256000,
     maxOutputTokens: null,
     limitStatus: "official",
     source: "StepFun",
-    sourceUrl: "https://platform.stepfun.ai/docs/en/pricing/details",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://platform.stepfun.ai/docs/en/guides/models/step-3.7-flash",
+    sourceReviewDate: "2026-12-08",
     china: true
   },
   {
@@ -1859,13 +2651,37 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: 128000,
+    contextTokens: 256000,
     maxOutputTokens: null,
     limitStatus: "official",
     source: "StepFun",
-    sourceUrl: "https://platform.stepfun.ai/docs/en/pricing/details",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://platform.stepfun.ai/docs/en/guides/models/step-3.5-flash",
+    sourceReviewDate: "2026-12-08",
     china: true
+  },
+  {
+    provider: "xAI",
+    model: "Grok 4.7",
+    aliases: [
+      "grok-4.7",
+      "grok-4-7",
+      "grok-4.7-latest"
+    ],
+    region: "Text API, <200k prompt",
+    inputUsd: 2,
+    cachedInputUsd: 0.5,
+    outputUsd: 6,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 500000,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "xAI",
+    sourceUrl: "https://docs.grok.com/developers/pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "At 200k prompt tokens or more, the full request is billed at $4 input, $1 cached input, and $12 output per 1M tokens."
   },
   {
     provider: "xAI",
@@ -1886,9 +2702,32 @@ const pricingModels = [
     maxOutputTokens: null,
     limitStatus: "official",
     source: "xAI",
-    sourceUrl: "https://docs.x.ai/developers/pricing",
-    sourceReviewDate: "2026-09-25",
+    sourceUrl: "https://docs.grok.com/developers/pricing",
+    sourceReviewDate: "2026-12-08",
     sourceNotes: "For prompts of 200k tokens or more, xAI bills the full request at $4 input, $1 cached input, and $12 output per 1M tokens."
+  },
+  {
+    provider: "xAI",
+    model: "Grok 4.5",
+    aliases: [
+      "grok-4.5",
+      "grok-4-5"
+    ],
+    region: "Text API, <200k prompt",
+    inputUsd: 2,
+    cachedInputUsd: 0.3,
+    outputUsd: 6,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 500000,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "xAI",
+    sourceUrl: "https://docs.grok.com/developers/pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "At 200k prompt tokens or more, the full request is billed at $4 input, $0.60 cached input, and $12 output per 1M tokens."
   },
   {
     provider: "xAI",
@@ -1897,7 +2736,7 @@ const pricingModels = [
       "grok-4.3",
       "grok-4-3"
     ],
-    region: "Chat API",
+    region: "Text API, <200k prompt",
     inputUsd: 1.25,
     cachedInputUsd: 0.2,
     outputUsd: 2.5,
@@ -1909,9 +2748,9 @@ const pricingModels = [
     maxOutputTokens: null,
     limitStatus: "official",
     source: "xAI",
-    sourceUrl: "https://docs.x.ai/developers/pricing",
-    sourceReviewDate: "2026-09-25",
-    sourceNotes: "Chat API table lists Cached input at $0.20 per 1M tokens."
+    sourceUrl: "https://docs.grok.com/developers/pricing",
+    sourceReviewDate: "2026-12-08",
+    sourceNotes: "At 200k prompt tokens or more, the full request is billed at $2.50 input, $0.40 cached input, and $5 output per 1M tokens."
   },
   {
     provider: "xAI",
@@ -1920,71 +2759,100 @@ const pricingModels = [
       "grok-build-0.1",
       "grok-build-0-1"
     ],
-    region: "Code API",
+    region: "Historical API rates, <200k prompt",
     inputUsd: 1,
     cachedInputUsd: 0.2,
     outputUsd: 2,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
+    availability: "deprecated",
     contextTokens: 256000,
     maxOutputTokens: null,
     limitStatus: "official",
     source: "xAI",
-    sourceUrl: "https://docs.x.ai/developers/pricing",
+    sourceUrl: "https://docs.grok.com/developers/release-notes",
     sourceReviewDate: "2026-09-25",
-    sourceNotes: "Code API table lists Cached input at $0.20 per 1M tokens."
+    sourceNotes: "Retired on November 19, 2026. Historical longer prompts (≥200k) used $2 input, $0.40 cached input, and $4 output per 1M tokens."
+  },
+  {
+    provider: "Mistral",
+    model: "Mistral Large 4",
+    aliases: [
+      "mistral-large-4",
+      "mistral-large-4-0",
+      "mistral-large"
+    ],
+    region: "API",
+    inputUsd: 0.7,
+    cachedInputUsd: 0.07,
+    outputUsd: 2.1,
+    currency: "USD",
+    unit: "1M tokens",
+    priceStatus: "official",
+    availability: "ga",
+    contextTokens: 1000000,
+    maxOutputTokens: null,
+    limitStatus: "official",
+    source: "Mistral",
+    sourceUrl: "https://docs.mistral.ai/models/mistral-large-4-0",
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "Mistral",
     model: "Mistral Large 3",
     aliases: [
       "mistral-large-3",
-      "mistral-large-latest"
+      "mistral-large-2512",
+      "mistral-large-3-25-12"
     ],
-    region: "API",
+    region: "Last listed API rates",
     inputUsd: 0.5,
     cachedInputUsd: 0.05,
     outputUsd: 1.5,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
-    contextTokens: null,
+    availability: "deprecated",
+    contextTokens: 256000,
     maxOutputTokens: null,
-    limitStatus: "unknown",
+    limitStatus: "official",
     source: "Mistral",
-    sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12",
+    sourceReviewDate: "2026-09-25",
+    sourceNotes: "Deprecated October 31, 2026. API retirement scheduled for April 30, 2027."
   },
   {
     provider: "Mistral",
     model: "Mistral Medium 3.5",
     aliases: [
       "mistral-medium-3.5",
+      "mistral-medium-3-5-26-04",
       "mistral-medium-latest"
     ],
-    region: "API",
+    region: "Last listed API rates",
     inputUsd: 1.5,
     cachedInputUsd: 0.15,
     outputUsd: 7.5,
     currency: "USD",
     unit: "1M tokens",
     priceStatus: "official",
-    availability: "ga",
-    contextTokens: null,
+    availability: "deprecated",
+    contextTokens: 256000,
     maxOutputTokens: null,
-    limitStatus: "unknown",
+    limitStatus: "official",
     source: "Mistral",
-    sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceUrl: "https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04",
+    sourceReviewDate: "2026-09-25",
+    sourceNotes: "Deprecated October 31, 2026. API retirement scheduled for April 30, 2027."
   },
   {
     provider: "Mistral",
     model: "Mistral Small 4",
     aliases: [
       "mistral-small-4",
+      "mistral-small-4-0-26-03",
+      "mistral-small-2603",
       "mistral-small-latest"
     ],
     region: "API",
@@ -1995,12 +2863,12 @@ const pricingModels = [
     unit: "1M tokens",
     priceStatus: "official",
     availability: "ga",
-    contextTokens: null,
+    contextTokens: 256000,
     maxOutputTokens: null,
-    limitStatus: "unknown",
+    limitStatus: "official",
     source: "Mistral",
     sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    sourceReviewDate: "2026-09-25"
+    sourceReviewDate: "2026-12-08"
   },
   {
     provider: "Mistral",
@@ -2049,15 +2917,13 @@ const pricingModels = [
 const costPricingModelBySource = {
   codex: pricingModels.find((price) => price.model === "GPT-5.3-Codex") || null,
   codexSpark: pricingModels.find((price) => price.model === "GPT-5.3-Codex-Spark") || null,
-  claudeCode: pricingModels.find((price) => price.model === "Claude Sonnet 5") || null,
-  gemini: pricingModels.find((price) => price.model === "Gemini 3.5 Flash") || null
+  claudeCode: pricingModels.find((price) => price.model === "Claude Sonnet 5") || null
 };
 
 const costPricingQualityBySource = {
   codex: "complete",
   codexSpark: "complete",
-  claudeCode: "estimated",
-  gemini: "estimated"
+  claudeCode: "estimated"
 };
 
 const pricingModelByCanonicalName = new Map(pricingModels.map((price) => [canonicalModelName(price.model), price]));
@@ -2068,368 +2934,572 @@ const pricingModelAliasByCanonicalName = new Map(
 );
 
 const modelBenchmarkScores = {
+  "GPT-6.2 Astra": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1413,
+    rank: 142,
+    votes: 5268,
+    testedModel: "GPT-6.2 Astra (Max)"
+  },
+  "GPT-6.2 Sol": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1414,
+    rank: 141,
+    votes: 5526,
+    testedModel: "GPT-6.2 Sol (Max)"
+  },
   "GPT-6 Astra": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1480,
-    rank: 24,
-    votes: 2693,
-    testedModel: "gpt-6-astra-max"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1441,
+    rank: 79,
+    votes: 21568,
+    testedModel: "GPT-6 Astra (Max)"
   },
   "GPT-5.6 Sol": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1483,
-    rank: 18,
-    votes: 27069,
-    testedModel: "gpt-5.6-sol-xhigh"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1457,
+    rank: 48,
+    votes: 43730,
+    testedModel: "GPT-5.6 Sol (xHigh)"
   },
-  "GPT-6 Sol": null,
-  "GPT-6.1 Sol": null,
-  "GPT-6 Luna": null,
+  "GPT-6 Sol": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1398,
+    rank: 165,
+    votes: 23792,
+    testedModel: "GPT-6 Sol (Max)"
+  },
+  "GPT-6.1 Sol": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1446,
+    rank: 65,
+    votes: 16525,
+    testedModel: "GPT-6.1 Sol (Max)"
+  },
+  "GPT-6.1 Terra": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1426,
+    rank: 106,
+    votes: 9100,
+    testedModel: "GPT-6.1 Terra (Max)"
+  },
+  "GPT-6 Luna": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1391,
+    rank: 176,
+    votes: 120692,
+    testedModel: "GPT-6 Luna (Max)"
+  },
   "GPT-5.6 Terra": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1466,
-    rank: 45,
-    votes: 28119,
-    testedModel: "gpt-5.6-terra-xhigh"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1449,
+    rank: 58,
+    votes: 48549,
+    testedModel: "GPT-5.6 Terra (xHigh)"
   },
   "GPT-5.6 Luna": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1452,
-    rank: 67,
-    votes: 28547,
-    testedModel: "gpt-5.6-luna-xhigh"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1431,
+    rank: 96,
+    votes: 40411,
+    testedModel: "GPT-5.6 Luna (xHigh)"
   },
   "GPT-5.5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1476,
-    rank: 28,
-    votes: 66317,
-    testedModel: "gpt-5.5"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1466,
+    rank: 39,
+    votes: 69649,
+    testedModel: "GPT-5.5"
   },
   "GPT-5.5 Pro": null,
   "GPT-5.4": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1466,
-    rank: 46,
-    votes: 63526,
-    testedModel: "gpt-5.4"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1452,
+    rank: 52,
+    votes: 66878,
+    testedModel: "GPT-5.4"
   },
   "GPT-5.4 Pro": null,
   "GPT-5.4 Mini": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1448,
-    rank: 74,
-    votes: 59387,
-    testedModel: "gpt-5.4-mini-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1412,
+    rank: 145,
+    votes: 62577,
+    testedModel: "GPT-5.4 mini (High)"
   },
   "GPT-5.4 Nano": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1402,
-    rank: 146,
-    votes: 58424,
-    testedModel: "gpt-5.4-nano-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1372,
+    rank: 192,
+    votes: 61458,
+    testedModel: "GPT-5.4 nano (High)"
   },
   "GPT-5.3-Codex": null,
   "GPT-5.3-Codex-Spark": null,
   "GPT-5.2": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1436,
-    rank: 91,
-    votes: 78967,
-    testedModel: "gpt-5.2"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1412,
+    rank: 144,
+    votes: 82705,
+    testedModel: "GPT-5.2"
+  },
+  "Claude Fable 5.2": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1477,
+    rank: 27,
+    votes: 5842,
+    testedModel: "Claude Fable 5.2 (Max)"
+  },
+  "Claude Fable 5.1": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1512,
+    rank: 5,
+    votes: 22920,
+    testedModel: "Claude Fable 5.1 (Max)"
   },
   "Claude Fable 5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1506,
-    rank: 1,
-    votes: 30057,
-    testedModel: "claude-fable-5-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1492,
+    rank: 15,
+    votes: 45277,
+    testedModel: "Claude Fable 5 (High)"
   },
+  "Claude Mythos 5.2": null,
+  "Claude Mythos 5.1": null,
   "Claude Mythos 5": null,
+  "Claude Opus 5.5": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1514,
+    rank: 4,
+    votes: 18959,
+    testedModel: "Claude Opus 5.5 (High)"
+  },
+  "Claude Opus 5": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1506,
+    rank: 6,
+    votes: 35495,
+    testedModel: "Claude Opus 5 (Max)"
+  },
   "Claude Opus 4.8": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1473,
-    rank: 35,
-    votes: 53446,
-    testedModel: "claude-opus-4-8"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1454,
+    rank: 51,
+    votes: 63891,
+    testedModel: "Claude Opus 4.8"
+  },
+  "Claude Opus 4.5": null,
+  "Claude Sonnet 5.5": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1469,
+    rank: 36,
+    votes: 17616,
+    testedModel: "Claude Sonnet 5.5 (xHigh)"
   },
   "Claude Sonnet 5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1461,
-    rank: 51,
-    votes: 35301,
-    testedModel: "claude-sonnet-5-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1442,
+    rank: 78,
+    votes: 52744,
+    testedModel: "Claude Sonnet 5 (High)"
   },
   "Claude Sonnet 4.6": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1473,
-    rank: 37,
-    votes: 66208,
-    testedModel: "claude-sonnet-4-6"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1458,
+    rank: 47,
+    votes: 69770,
+    testedModel: "Claude Sonnet 4.6"
   },
+  "Claude Haiku 5.5": null,
   "Claude Haiku 4.5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1415,
-    rank: 129,
-    votes: 129278,
-    testedModel: "claude-haiku-4-5-20251001"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1397,
+    rank: 169,
+    votes: 153535,
+    testedModel: "Claude Haiku 4.5 (20251001)"
   },
+  "Kimi K3.1 Pro": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1459,
+    rank: 45,
+    votes: 7378,
+    testedModel: "Kimi K3.1 Pro (Max)"
+  },
+  "Kimi K3.1 Pro Highspeed": null,
+  "Kimi K3": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1475,
+    rank: 28,
+    votes: 45111,
+    testedModel: "Kimi K3 (Max)"
+  },
+  "Kimi K2.7 Code": null,
+  "Kimi K2.7 Code Highspeed": null,
+  "Kimi K2.6": null,
+  "MiniMax M4": null,
+  "MiniMax M3.1 Flash": null,
   "MiniMax M3": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1441,
-    rank: 84,
-    votes: 48540,
-    testedModel: "minimax-m3"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1426,
+    rank: 104,
+    votes: 77768,
+    testedModel: "MiniMax-M3"
+  },
+  "Gemini 4 Carbon": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1539,
+    rank: 1,
+    votes: 4255,
+    testedModel: "Gemini 4 Carbon (High)"
+  },
+  "Gemini 4 Neon": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1523,
+    rank: 3,
+    votes: 5611,
+    testedModel: "Gemini 4 Neon (High)"
+  },
+  "Gemini 4 Hydrogen": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1502,
+    rank: 9,
+    votes: 4737,
+    testedModel: "Gemini 4 Hydrogen (High)"
+  },
+  "Gemini 4 Argon": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1528,
+    rank: 2,
+    votes: 28856,
+    testedModel: "Gemini 4 Argon (High)"
   },
   "Gemini 3.8 Flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1493,
-    rank: 9,
-    votes: 5076,
-    testedModel: "gemini-3.8-flash-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1501,
+    rank: 11,
+    votes: 76031,
+    testedModel: "Gemini 3.8 Flash (High)"
   },
   "Gemini 3.7 Flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1490,
-    rank: 12,
-    votes: 5640,
-    testedModel: "gemini-3.7-flash-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1489,
+    rank: 17,
+    votes: 33059,
+    testedModel: "Gemini 3.7 Flash (High)"
   },
+  "Gemini 3.6 Flash": null,
+  "Gemini 3.5 Flash-Lite": null,
   "Gemini 3.1 Pro Preview": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1487,
-    rank: 15,
-    votes: 106951,
-    testedModel: "gemini-3.1-pro-preview"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1480,
+    rank: 22,
+    votes: 131773,
+    testedModel: "Gemini 3.1 Pro Preview"
   },
   "Gemini 3.5 Flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1478,
-    rank: 25,
-    votes: 38257,
-    testedModel: "gemini-3.5-flash-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1483,
+    rank: 21,
+    votes: 47406,
+    testedModel: "Gemini 3.5 Flash (High)"
   },
-  "Gemini 3.1 Flash-Lite": {
-    source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1432,
-    rank: 98,
-    votes: 60405,
-    testedModel: "gemini-3.1-flash-lite-preview"
-  },
+  "Gemini 3.1 Flash-Lite": null,
   "DeepSeek V4 Pro": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1457,
-    rank: 57,
-    votes: 54130,
-    testedModel: "deepseek-v4-pro"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1451,
+    rank: 53,
+    votes: 56644,
+    testedModel: "DeepSeek-V4-Pro"
   },
   "DeepSeek V4.1 Flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1436,
-    rank: 92,
-    votes: 48887,
-    testedModel: "deepseek-v4-flash"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1463,
+    rank: 42,
+    votes: 13471,
+    testedModel: "DeepSeek-V4.1-Flash-20260910 (Max)"
   },
+  "Qwen4-Max": null,
   "Qwen3.8-Max": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1481,
-    rank: 22,
-    votes: 16670,
-    testedModel: "qwen3.8-max"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1485,
+    rank: 18,
+    votes: 41147,
+    testedModel: "Qwen3.8-Max"
   },
-  "Qwen3.7-Max": {
-    source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1473,
-    rank: 34,
-    votes: 3705,
-    testedModel: "qwen3.7-max-preview"
-  },
+  "Qwen3.7-Max": null,
   "Qwen3-Max": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1435,
-    rank: 94,
-    votes: 27194,
-    testedModel: "qwen3-max-preview"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1413,
+    rank: 143,
+    votes: 8999,
+    testedModel: "Qwen3-Max (2025-09-23)"
   },
   "Qwen3.5-Plus": null,
+  "GLM-5.4": null,
+  "GLM-5.3": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1475,
+    rank: 30,
+    votes: 35486,
+    testedModel: "GLM-5.3 (Max)"
+  },
+  "GLM-5.3-Flash": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1472,
+    rank: 32,
+    votes: 57426,
+    testedModel: "GLM-5.3-Flash"
+  },
+  "GLM-5.3-FlashX": null,
   "GLM-5.2": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1472,
-    rank: 38,
-    votes: 36798,
-    testedModel: "glm-5.2-max"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1470,
+    rank: 35,
+    votes: 53923,
+    testedModel: "GLM-5.2 (Max)"
   },
   "GLM-5.1": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1466,
-    rank: 47,
-    votes: 48901,
-    testedModel: "glm-5.1"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1462,
+    rank: 43,
+    votes: 66739,
+    testedModel: "GLM-5.1"
   },
   "GLM-5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1458,
-    rank: 56,
-    votes: 27605,
-    testedModel: "glm-5"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1446,
+    rank: 64,
+    votes: 28916,
+    testedModel: "GLM-5"
   },
   "GLM-5-Turbo": null,
   "GLM-4.7": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1442,
-    rank: 83,
-    votes: 11893,
-    testedModel: "glm-4.7"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1435,
+    rank: 91,
+    votes: 12151,
+    testedModel: "GLM-4.7"
   },
   "GLM-4.7-FlashX": null,
   "GLM-4.7-Flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1366,
-    rank: 186,
-    votes: 11491,
-    testedModel: "glm-4.7-flash"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1351,
+    rank: 217,
+    votes: 11916,
+    testedModel: "GLM-4.7-Flash"
   },
   "GLM-4.6": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1425,
-    rank: 112,
-    votes: 35061,
-    testedModel: "glm-4.6"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1440,
+    rank: 81,
+    votes: 35630,
+    testedModel: "GLM-4.6"
   },
   "GLM-4.5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1411,
-    rank: 136,
-    votes: 23712,
-    testedModel: "glm-4.5"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1430,
+    rank: 97,
+    votes: 23738,
+    testedModel: "GLM-4.5"
   },
   "GLM-4.5-X": null,
   "GLM-4.5-Air": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1373,
-    rank: 182,
-    votes: 30367,
-    testedModel: "glm-4.5-air"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1384,
+    rank: 181,
+    votes: 30590,
+    testedModel: "GLM-4.5-Air"
   },
   "GLM-4.5-AirX": null,
   "GLM-4.5-Flash": null,
   "GLM-4-32B-0414-128K": null,
+  "step-5": null,
+  "step-5-preview": null,
   "step-3.7-flash": null,
   "step-3.5-flash": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1394,
-    rank: 158,
-    votes: 57137,
-    testedModel: "step-3.5-flash"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1403,
+    rank: 159,
+    votes: 59599,
+    testedModel: "Step-3.5-Flash"
+  },
+  "Grok 4.7": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1401,
+    rank: 163,
+    votes: 26362,
+    testedModel: "Grok 4.7 (xHigh)"
   },
   "Grok 4.6": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1456,
-    rank: 63,
-    votes: 15521,
-    testedModel: "grok-4.6-high"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1430,
+    rank: 98,
+    votes: 34413,
+    testedModel: "Grok 4.6 (High)"
   },
+  "Grok 4.5": null,
   "Grok 4.3": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1443,
-    rank: 81,
-    votes: 66801,
-    testedModel: "grok-4.3"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1397,
+    rank: 168,
+    votes: 69922,
+    testedModel: "Grok 4.3"
   },
   "Grok Build 0.1": null,
+  "Mistral Large 4": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1414,
+    rank: 140,
+    votes: 10705,
+    testedModel: "Mistral Large 4"
+  },
   "Mistral Large 3": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1413,
-    rank: 133,
-    votes: 69028,
-    testedModel: "mistral-large-3"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1429,
+    rank: 100,
+    votes: 88330,
+    testedModel: "Mistral Large 3"
   },
   "Mistral Medium 3.5": {
     source: "Arena Text",
-    sourceUrl: "https://arena.ai/leaderboard/",
-    measuredOn: "2026-09-13",
-    score: 1426,
-    rank: 106,
-    votes: 10996,
-    testedModel: "mistral-medium-3.5"
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1421,
+    rank: 117,
+    votes: 11621,
+    testedModel: "Mistral Medium 3.5"
   },
   "Mistral Small 4": null,
-  "Mistral Large 2": null,
-  "Mistral Small 3.2": null
+  "Mistral Large 2": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1266,
+    rank: 294,
+    votes: 45459,
+    testedModel: "Mistral Large 2 (2407)"
+  },
+  "Mistral Small 3.2": {
+    source: "Arena Text",
+    sourceUrl: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text/latest-00000-of-00001.parquet",
+    measuredOn: "2026-11-22",
+    score: 1338,
+    rank: 228,
+    votes: 17427,
+    testedModel: "Mistral Small 3.2 (2506)"
+  }
 };
 
 init();
@@ -8567,10 +9637,11 @@ function renderLimitCell(price) {
 }
 
 function renderPricingStatus(price) {
+  const priceStatus = escapeHtml(pricingPriceStatusLabel(price.priceStatus));
   return `
     <div class="pricing-status-cell">
       <span class="status-pill" data-status="${escapeHtml(price.availability || "unknown")}">${escapeHtml(pricingAvailabilityLabel(price.availability))}</span>
-      <small>${escapeHtml(pricingPriceStatusLabel(price.priceStatus))}</small>
+      ${price.sourceNotes ? `<details><summary>${priceStatus}</summary><small>${escapeHtml(price.sourceNotes)}</small></details>` : `<small>${priceStatus}</small>`}
       <small>${escapeHtml(t("pricing.sourceReviewed", { date: price.sourceReviewDate || PRICING_DATE }))}</small>
     </div>
   `;
@@ -8768,7 +9839,7 @@ function estimateCost(usage, price) {
   const input = estimateTokenBucket(usage.inputTokens, price.inputUsd);
   const cacheWrite = estimateTokenBucket(
     usage.cacheCreationInputTokens,
-    price.cacheWriteUsd ?? price.inputUsd
+    price.cacheWriteUsd === undefined ? price.inputUsd : price.cacheWriteUsd
   );
   const cached = estimateTokenBucket(usage.cachedInputTokens, price.cachedInputUsd);
   const output = estimateTokenBucket(usage.outputTokens, price.outputUsd);

@@ -3431,6 +3431,16 @@ button.subscription-connection-action {
   line-height: 1.15;
 }
 
+.pricing-status-cell details {
+  max-width: 23ch;
+}
+
+.pricing-status-cell summary {
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
 .pricing-status-cell .status-pill {
   justify-self: start;
 }
