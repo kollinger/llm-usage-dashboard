@@ -1163,6 +1163,8 @@
     "causeInferred": "Inferit",
     "causeSummary": "Kawżi: {manual} kupun · {provider} OpenAI (inferit) · {scheduled} skedat · {unknown} mhux magħrufa",
     "causeNote": "Reset bikri ma jidentifikax il-kawża. OpenAI jiġi inferit biss meta l-lista sħiħa tal-kupuni tibqa’ l-istess waqt reset tal-kwota osservat mill-qrib. Logs qodma ma jisseparawx resets manwali minn OpenAI. Il-persuna li bdiet ir-reset mhix magħrufa.",
+    "archive": "Arkivju mingħajr ID tal-kont",
+    "archiveNote": "Dan il-kejl ma jinkludix ID tal-kont. Jiġi analizzat separatament u ma jindikax li hemm kont ieħor.",
     "unassigned": "Mhux assenjat lil kont",
     "beforeReset": "L-aħħar kejl qabel ir-reset",
     "latest": "L-aħħar kejl: {percent}% · {time}"

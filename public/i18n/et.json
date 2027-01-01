@@ -1163,6 +1163,8 @@
     "causeInferred": "Järeldatud",
     "causeSummary": "Põhjused: {manual} kupong · {provider} OpenAI (järeldatud) · {scheduled} plaaniline · {unknown} teadmata",
     "causeNote": "Varajane aeg ei näita põhjust. OpenAI järeldatakse ainult siis, kui täielik kupongiloend jääb tihedalt jälgitud kvoodi lähtestamisel samaks. Vanad logid ei erista käsitsi ja OpenAI lähtestamisi. Lähtestaja isik pole teada.",
+    "archive": "Arhiiv ilma konto ID-ta",
+    "archiveNote": "Need mõõtmised ei sisalda konto ID-d. Neid analüüsitakse eraldi ja need ei viita teisele kontole.",
     "unassigned": "Kontoga sidumata",
     "beforeReset": "Viimane mõõtmine enne lähtestamist",
     "latest": "Viimati mõõdetud: {percent}% · {time}"

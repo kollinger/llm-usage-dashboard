@@ -1163,6 +1163,8 @@
     "causeInferred": "Déduite",
     "causeSummary": "Causes : {manual} coupon · {provider} OpenAI (déduite) · {scheduled} planifiées · {unknown} inconnues",
     "causeNote": "Une réinitialisation anticipée ne révèle pas sa cause. OpenAI est déduit uniquement si la liste complète des coupons reste inchangée lors d’une réinitialisation du quota observée de près. Les anciens journaux ne distinguent pas les réinitialisations manuelles d’OpenAI. La personne à l’origine reste inconnue.",
+    "archive": "Archives sans identifiant de compte",
+    "archiveNote": "Ces mesures ne comportent aucun identifiant de compte. Elles sont analysées séparément et n’indiquent pas la présence d’un deuxième compte.",
     "unassigned": "Aucun compte attribué",
     "beforeReset": "Dernière mesure avant réinitialisation",
     "latest": "Dernière mesure : {percent}% · {time}"

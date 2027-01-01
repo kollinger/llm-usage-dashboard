@@ -1163,6 +1163,8 @@
     "causeInferred": "Dedusă",
     "causeSummary": "Cauze: {manual} cupon · {provider} OpenAI (dedusă) · {scheduled} programate · {unknown} necunoscute",
     "causeNote": "O resetare anticipată nu identifică cauza. OpenAI este dedusă numai când inventarul complet de cupoane rămâne neschimbat la o resetare a cotei observată atent. Jurnalele vechi nu separă resetările manuale de OpenAI. Persoana care a inițiat resetarea este necunoscută.",
+    "archive": "Arhivă fără ID de cont",
+    "archiveNote": "Aceste măsurători nu includ un ID de cont. Sunt analizate separat și nu indică existența unui al doilea cont.",
     "unassigned": "Neatribuit unui cont",
     "beforeReset": "Ultima măsurare înainte de resetare",
     "latest": "Ultima măsurare: {percent}% · {time}"

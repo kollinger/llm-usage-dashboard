@@ -1163,6 +1163,8 @@
     "causeInferred": "Päätelty",
     "causeSummary": "Syyt: {manual} kuponki · {provider} OpenAI (päätelty) · {scheduled} ajastettu · {unknown} tuntematon",
     "causeNote": "Ennenaikainen ajankohta ei osoita syytä. OpenAI päätellään vain, kun täydellinen kuponkiluettelo pysyy samana tarkasti havaitussa kiintiön nollauksessa. Vanhat lokit eivät erota manuaalisia ja OpenAI-nollauksia. Nollauksen käynnistänyt henkilö on tuntematon.",
+    "archive": "Arkisto ilman tilitunnusta",
+    "archiveNote": "Näistä mittauksista puuttuu tilitunnus. Ne analysoidaan erikseen, eivätkä ne viittaa toiseen tiliin.",
     "unassigned": "Ei liitetty tiliin",
     "beforeReset": "Viimeksi ennen nollausta",
     "latest": "Viimeisin mittaus: {percent}% · {time}"

@@ -1163,6 +1163,8 @@
     "causeInferred": "Härledd",
     "causeSummary": "Orsaker: {manual} kupong · {provider} OpenAI (härledd) · {scheduled} schemalagda · {unknown} okända",
     "causeNote": "Ett tidigt tillfälle visar inte orsaken. OpenAI härleds bara när den fullständiga kuponglistan är oförändrad vid en noggrant observerad kvotåterställning. Gamla loggar skiljer inte manuella återställningar från OpenAI. Personen som utlöste återställningen är okänd.",
+    "archive": "Arkiv utan konto-id",
+    "archiveNote": "De här mätningarna saknar konto-id. De analyseras separat och tyder inte på att det finns ett andra konto.",
     "unassigned": "Inte kopplat till ett konto",
     "beforeReset": "Senast före återställning",
     "latest": "Senast uppmätt: {percent}% · {time}"

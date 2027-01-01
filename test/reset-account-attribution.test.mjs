@@ -39,6 +39,18 @@ try {
   const withLegacy = buildAccountHistories(records, legacy, { now });
   assert.equal(withLegacy.unassigned.windows[0].maxUsedPercent, 87);
   assert.equal(withLegacy.accounts[0].history.windows.length, 1, 'unassigned history never joins an identified account');
+  // The log reader keeps collecting during live recording and rounds deadlines to minutes.
+  const parallel = [a, aNext].map(({ snapshot }) => ({ provider: 'codex', type: 'quota_window',
+    windowMinutes: 10080, capturedAt: snapshot.at, usedPercent: snapshot.window.usedPercent,
+    resetsAt: snapshot.window.resetsAt.replace(/:00[.]000Z$/, ':17.000Z') }));
+  assert.equal(buildAccountHistories(records, parallel, { now }).unassigned, null);
+  const mixed = buildAccountHistories(records.slice().reverse(), [...legacy, ...parallel], { now });
+  assert.deepEqual(mixed.unassigned, withLegacy.unassigned, 'archive ends at the first valid account recording');
+  assert.deepEqual(mixed.accounts, history.accounts);
+  const crossing = [{ ...parallel[0], capturedAt: '2026-10-17T20:39:59Z' }, ...parallel];
+  assert.equal(buildAccountHistories(records, crossing, { now }).unassigned, null, 'the first tracked week has only one current window');
+  const logsOnly = buildAccountHistories([{...a.snapshot, window: null}], parallel, { now });
+  assert.equal(logsOnly.unassigned.current.lastUsedPercent, 1, 'invalid live rows do not truncate the import');
   const unknown = buildAccountHistories([], [], { now, accounts: [{ id: 'new', label: 'Not yet observed', active: true, sources: [{ id: 'codex' }] }] });
   assert.equal(unknown.accounts.length, 1); assert.equal(unknown.accounts[0].history.current, null);
 
@@ -77,7 +89,9 @@ try {
   const source = (await readDashboardSource()).replace('\ninit();', '\n// no bootstrap');
   const context = { document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] }, window: {}, navigator: {}, localStorage: { getItem: () => null }, Intl, Date, console, URLSearchParams, setTimeout, clearTimeout };
   const html = vm.runInNewContext(source + `\nstate.translations = ${JSON.stringify(de)}; renderCodexResetHistoryContent(${JSON.stringify(withLegacy)});`, context);
-  assert.match(html, /First account/); assert.match(html, /Second account/); assert.match(html, /Keinem Konto zugeordnet/);
+  assert.match(html, /First account/); assert.match(html, /Second account/); assert.match(html, /<details class="reset-archive"><summary>Archiv ohne Kontokennung<\/summary>/);
+  assert.match(html, /kein Hinweis auf ein zweites Konto/);
+  assert.equal((html.match(/class="reset-account"/g) || []).length, 2);
   assert.match(html, /Zuletzt vor Reset/); assert.match(html, /100 %/); assert.match(html, /18 %/);
   assert.match(html, /Zuletzt gemessen/);
   const home = path.join(dir, 'additional-profile'); await fs.mkdir(home);

@@ -1163,6 +1163,8 @@
     "causeInferred": "Sklepano",
     "causeSummary": "Vzroki: {manual} kupon · {provider} OpenAI (sklepano) · {scheduled} načrtovane · {unknown} neznani",
     "causeNote": "Predčasen čas ne določa vzroka. OpenAI se sklepa samo, ko celoten seznam kuponov ostane enak pri natančno opazovani ponastavitvi kvote. Stari dnevniki ne ločijo ročnih ponastavitev od OpenAI. Oseba, ki jo je sprožila, ni znana.",
+    "archive": "Arhiv brez ID-ja računa",
+    "archiveNote": "Te meritve ne vsebujejo ID-ja računa. Analizirajo se ločeno in ne nakazujejo obstoja drugega računa.",
     "unassigned": "Ni dodeljeno računu",
     "beforeReset": "Zadnja meritev pred ponastavitvijo",
     "latest": "Zadnja meritev: {percent}% · {time}"

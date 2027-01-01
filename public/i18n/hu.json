@@ -1163,6 +1163,8 @@
     "causeInferred": "Következtetett",
     "causeSummary": "Okok: {manual} kupon · {provider} OpenAI (következtetett) · {scheduled} ütemezett · {unknown} ismeretlen",
     "causeNote": "A korai időpont nem mutatja az okot. OpenAI csak akkor következtethető, ha a teljes kuponlista változatlan marad egy szorosan megfigyelt kvóta-visszaállítás során. A régi naplók nem választják szét a kézi és OpenAI-visszaállításokat. A kiváltó személy ismeretlen.",
+    "archive": "Archívum fiókazonosító nélkül",
+    "archiveNote": "Ezek a mérések nem tartalmaznak fiókazonosítót. Külön értékeljük őket, és nem utalnak második fiókra.",
     "unassigned": "Nincs fiókhoz rendelve",
     "beforeReset": "Utolsó mérés visszaállítás előtt",
     "latest": "Utolsó mérés: {percent}% · {time}"

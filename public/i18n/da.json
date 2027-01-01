@@ -1163,6 +1163,8 @@
     "causeInferred": "Udledt",
     "causeSummary": "Årsager: {manual} kupon · {provider} OpenAI (udledt) · {scheduled} planlagt · {unknown} ukendt",
     "causeNote": "Et tidligt tidspunkt viser ikke årsagen. OpenAI udledes kun, når komplette kuponlister er uændrede ved en tæt observeret kvotenulstilling. Gamle logfiler skelner ikke mellem manuelle nulstillinger og OpenAI. Personen, der udløste nulstillingen, er ukendt.",
+    "archive": "Arkiv uden konto-id",
+    "archiveNote": "Disse målinger indeholder ikke et konto-id. De analyseres separat og er ikke tegn på en ekstra konto.",
     "unassigned": "Ikke tilknyttet en konto",
     "beforeReset": "Senest før nulstilling",
     "latest": "Senest målt: {percent}% · {time}"

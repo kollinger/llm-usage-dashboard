@@ -1163,6 +1163,8 @@
     "causeInferred": "Izvedeno",
     "causeSummary": "Uzroci: {manual} kupon · {provider} OpenAI (izvedeno) · {scheduled} planirano · {unknown} nepoznato",
     "causeNote": "Prerano vrijeme ne otkriva uzrok. OpenAI se izvodi samo kada potpuni popis kupona ostaje isti tijekom pažljivo opaženog resetiranja kvote. Stari zapisi ne razlikuju ručna resetiranja od OpenAI-ja. Osoba koja je pokrenula resetiranje nije poznata.",
+    "archive": "Arhiva bez identifikatora računa",
+    "archiveNote": "Ova mjerenja ne sadrže identifikator računa. Analiziraju se zasebno i ne upućuju na postojanje drugog računa.",
     "unassigned": "Nije dodijeljeno računu",
     "beforeReset": "Zadnje prije resetiranja",
     "latest": "Zadnje izmjereno: {percent}% · {time}"

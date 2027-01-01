@@ -10,7 +10,7 @@ LLM Usage Dashboard is an independent project by [Gerhard Kollinger](https://git
 
 - Codex local token usage from `~/.codex/sessions` and `~/.codex/archived_sessions`.
 - Codex Spark / research quota detection from Codex `token_count` events when available.
-- Public early-reset estimates on Codex weekly cards. The server fetches the [Codex Reset Watch](https://codexresetwatch.com/) 48-hour outlook and [GPT Resets](https://gpt-resets.com/) announcement probability when viewed, with a shared 15-minute memory cache. It sends no account details or usage data. Estimates do not affect quota calculations, alerts or scheduled resets.
+- Public early-reset estimates above the Codex reset history and on weekly cards. Log data from before account recording began stays in a separate archive. The server fetches the [Codex Reset Watch](https://codexresetwatch.com/) 48-hour outlook and [GPT Resets](https://gpt-resets.com/) announcement probability when viewed, with a shared 15-minute memory cache. It sends no account details or usage data. Estimates do not affect quota calculations, alerts or scheduled resets.
 - Local GPT account registry across Codex and OpenCode profiles, including previously seen accounts and a manual re-scan after account changes.
 - OpenCode OpenAI/GPT token usage from local message metadata without reading prompt or response text.
 - GitHub Copilot CLI session metrics from local shutdown events, without reading prompt/response content into dashboard output.

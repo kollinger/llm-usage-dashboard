@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.14.0-preview.2 - 2027-01-01
+
+### Fixed
+
+- Find the two public estimates and their time frames at the top of Codex reset history, even when the weekly card is hidden.
+- Keep the log archive separate from recorded accounts. Once live recording starts, parallel log entries no longer show the same reset windows a second time.
+
+### Versioning
+
+- Follow-up preview for display and history fixes in the 1.14.0 feature. Stored observations are unchanged.
+
 ## 1.14.0-preview.1 - 2027-01-01
 
 ### Added
