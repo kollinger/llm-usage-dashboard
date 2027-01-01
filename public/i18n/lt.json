@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Ankstesnis atkūrimas · viešos prognozės",
+    "within": "Atkūrimas per 48 valandas",
+    "by": "Pranešimas iki {time}",
+    "checked": "Atnaujinta {time}",
+    "unavailable": "Duomenų nėra",
+    "loading": "Įkeliama…",
+    "hint": "Šios prognozės yra bendros. Jos nekeičia įprasto jūsų limito atkūrimo laiko."
+  },
   "manualResets": {
     "credit": "Atkūrimo kreditas",
     "title": "Rankiniai atkūrimai",

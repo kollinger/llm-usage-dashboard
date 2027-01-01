@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "提前重置 · 公开预测",
+    "within": "48 小时内重置",
+    "by": "最晚于 {time} 发布公告",
+    "checked": "截至 {time}",
+    "unavailable": "暂无数据",
+    "loading": "加载中…",
+    "hint": "这些是总体估计，不会改变你的常规重置时间。"
+  },
   "manualResets": {
     "credit": "重置额度",
     "title": "手动重置",

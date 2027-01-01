@@ -2374,6 +2374,11 @@ app.post("/api/account-billing/snapshots", electronSyncMiddleware, async (req, r
   }
 });
 
+const readResetForecast = require("./lib/codex-reset-forecast").createResetForecastReader();
+app.get("/api/codex-reset-forecast", authMiddleware, async (_req, res) => {
+  res.set("Cache-Control", "no-store").json(await readResetForecast());
+});
+
 app.get("/api/codex-reset-history", authMiddleware, async (req, res) => {
   try {
     res.json(await readCodexResetHistory(Number(req.query.limit ?? 10)));

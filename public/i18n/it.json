@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Ripristino anticipato · previsioni pubbliche",
+    "within": "Ripristino entro 48 ore",
+    "by": "Annuncio entro il {time}",
+    "checked": "Aggiornato il {time}",
+    "unavailable": "Non disponibile",
+    "loading": "Caricamento…",
+    "hint": "Le stime sono generali. Non modificano la data del tuo ripristino periodico."
+  },
   "manualResets": {
     "credit": "Credito di ripristino",
     "title": "Ripristini manuali",

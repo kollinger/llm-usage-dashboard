@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Reposição antecipada · previsões públicas",
+    "within": "Reposição nas próximas 48 horas",
+    "by": "Anúncio até {time}",
+    "checked": "Atualizado em {time}",
+    "unavailable": "Indisponível",
+    "loading": "A carregar…",
+    "hint": "As estimativas são gerais. Não alteram a data da sua reposição habitual."
+  },
   "manualResets": {
     "credit": "Crédito de reposição",
     "title": "Reposições manuais",

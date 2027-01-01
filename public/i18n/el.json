@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Πρόωρη επαναφορά · δημόσιες προβλέψεις",
+    "within": "Επαναφορά εντός 48 ωρών",
+    "by": "Ανακοίνωση έως {time}",
+    "checked": "Ενημέρωση {time}",
+    "unavailable": "Μη διαθέσιμο",
+    "loading": "Φόρτωση…",
+    "hint": "Οι εκτιμήσεις είναι γενικές. Δεν αλλάζουν την προγραμματισμένη επαναφορά του ορίου σας."
+  },
   "manualResets": {
     "credit": "Πίστωση επαναφοράς",
     "title": "Χειροκίνητες επαναφορές",

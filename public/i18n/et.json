@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Varajane lähtestamine · avalikud prognoosid",
+    "within": "Lähtestamine 48 tunni jooksul",
+    "by": "Teade hiljemalt {time}",
+    "checked": "Seisuga {time}",
+    "unavailable": "Pole saadaval",
+    "loading": "Laadimine…",
+    "hint": "Need on üldised prognoosid. Need ei muuda sinu tavapärast lähtestamisaega."
+  },
   "manualResets": {
     "credit": "Lähtestuskrediit",
     "title": "Käsitsi lähtestamised",

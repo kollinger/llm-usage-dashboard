@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Reset bikri · tbassir pubbliku",
+    "within": "Reset fi żmien 48 siegħa",
+    "by": "Avviż sa {time}",
+    "checked": "Aġġornat {time}",
+    "unavailable": "Mhux disponibbli",
+    "loading": "Qed jitgħabba…",
+    "hint": "Dawn huma stimi ġenerali. Ma jbiddlux il-ħin tar-reset regolari tiegħek."
+  },
   "manualResets": {
     "credit": "Kreditu tar-risettjar",
     "title": "Resets manwali",

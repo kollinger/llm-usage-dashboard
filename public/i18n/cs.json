@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Předčasné obnovení · veřejné odhady",
+    "within": "Obnovení do 48 hodin",
+    "by": "Oznámení do {time}",
+    "checked": "Stav k {time}",
+    "unavailable": "Nedostupné",
+    "loading": "Načítání…",
+    "hint": "Odhady platí obecně. Termín pravidelného obnovení vašeho limitu se tím nemění."
+  },
   "manualResets": {
     "credit": "Kredit na reset",
     "title": "Ruční obnovení limitů",

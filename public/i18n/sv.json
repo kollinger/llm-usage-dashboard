@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Tidig återställning · offentliga prognoser",
+    "within": "Återställning inom 48 timmar",
+    "by": "Besked senast {time}",
+    "checked": "Uppdaterad {time}",
+    "unavailable": "Inte tillgängligt",
+    "loading": "Laddar…",
+    "hint": "Uppskattningarna är allmänna. De ändrar inte tiden för din ordinarie återställning."
+  },
   "manualResets": {
     "credit": "Återställningskredit",
     "title": "Manuella återställningar",

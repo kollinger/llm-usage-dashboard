@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Vervroegde reset · openbare prognoses",
+    "within": "Reset binnen 48 uur",
+    "by": "Aankondiging uiterlijk {time}",
+    "checked": "Stand van {time}",
+    "unavailable": "Niet beschikbaar",
+    "loading": "Laden…",
+    "hint": "Dit zijn algemene schattingen. Ze veranderen het tijdstip van je reguliere reset niet."
+  },
   "manualResets": {
     "credit": "Resetcredit",
     "title": "Handmatige resets",
