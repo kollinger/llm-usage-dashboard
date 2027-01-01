@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Досрочный сброс · публичные прогнозы",
+    "within": "Сброс в течение 48 часов",
+    "by": "Объявление до {time}",
+    "checked": "Данные на {time}",
+    "unavailable": "Недоступно",
+    "loading": "Загрузка…",
+    "hint": "Это общие оценки. Они не меняют срок вашего планового сброса."
+  },
   "manualResets": {
     "credit": "Кредит сброса",
     "title": "Ручные сбросы",

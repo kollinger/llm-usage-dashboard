@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Athshocrú luath · réamhaisnéisí poiblí",
+    "within": "Athshocrú laistigh de 48 uair an chloig",
+    "by": "Fógra faoi {time}",
+    "checked": "Am nuashonraithe {time}",
+    "unavailable": "Níl sé ar fáil",
+    "loading": "Á luchtú…",
+    "hint": "Is meastacháin ghinearálta iad seo. Ní athraíonn siad am do ghnáth-athshocraithe."
+  },
   "manualResets": {
     "credit": "Creidmheas athshocraithe",
     "title": "Athshocruithe láimhe",

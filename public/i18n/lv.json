@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Agrāka atiestate · publiskas prognozes",
+    "within": "Atiestate 48 stundu laikā",
+    "by": "Paziņojums līdz {time}",
+    "checked": "Atjaunināts {time}",
+    "unavailable": "Nav pieejams",
+    "loading": "Ielādē…",
+    "hint": "Prognozes ir vispārīgas. Tās nemaina jūsu ierasto atiestates laiku."
+  },
   "manualResets": {
     "credit": "Atiestatīšanas kredīts",
     "title": "Manuālās atiestates",

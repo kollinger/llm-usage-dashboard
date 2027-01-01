@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Aikaistettu nollaus · julkiset ennusteet",
+    "within": "Nollaus 48 tunnin kuluessa",
+    "by": "Ilmoitus viimeistään {time}",
+    "checked": "Tilanne {time}",
+    "unavailable": "Ei saatavilla",
+    "loading": "Ladataan…",
+    "hint": "Arviot ovat yleisiä. Ne eivät muuta tavallista nollausaikaasi."
+  },
   "manualResets": {
     "credit": "Nollauskrediitti",
     "title": "Manuaaliset nollaukset",

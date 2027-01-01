@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Resetare anticipată · prognoze publice",
+    "within": "Resetare în următoarele 48 de ore",
+    "by": "Anunț până la {time}",
+    "checked": "Actualizat la {time}",
+    "unavailable": "Indisponibil",
+    "loading": "Se încarcă…",
+    "hint": "Estimările sunt generale. Acestea nu modifică data resetării tale obișnuite."
+  },
   "manualResets": {
     "credit": "Credit de resetare",
     "title": "Resetări manuale",

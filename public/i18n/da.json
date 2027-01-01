@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Tidlig nulstilling · offentlige prognoser",
+    "within": "Nulstilling inden for 48 timer",
+    "by": "Annoncering senest {time}",
+    "checked": "Status pr. {time}",
+    "unavailable": "Ikke tilgængelig",
+    "loading": "Indlæser…",
+    "hint": "Prognoserne er generelle. De ændrer ikke tidspunktet for din normale nulstilling."
+  },
   "manualResets": {
     "credit": "Nulstillingskredit",
     "title": "Manuelle nulstillinger",

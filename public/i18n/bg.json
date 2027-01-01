@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Предсрочно нулиране · публични прогнози",
+    "within": "Нулиране до 48 часа",
+    "by": "Съобщение до {time}",
+    "checked": "Към {time}",
+    "unavailable": "Няма данни",
+    "loading": "Зареждане…",
+    "hint": "Това са общи прогнози. Те не променят часа на редовното нулиране."
+  },
   "manualResets": {
     "credit": "Кредит за нулиране",
     "title": "Ръчни нулирания",

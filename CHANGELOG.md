@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.14.0-preview.1 - 2027-01-01
+
+### Added
+
+- See the chance of an early Codex reset alongside weekly usage. Each public forecast shows its source, time frame and last check, separate from your scheduled refresh.
+
+### Versioning
+
+- Minor preview for a new dashboard feature. Existing quota data and settings are unchanged.
+
 ## 1.13.1-preview.9 - 2026-12-08
 
 ### Updated

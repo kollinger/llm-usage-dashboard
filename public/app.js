@@ -3,6 +3,8 @@ const state = {
   usage: null,
   subscriptionHistory: null,
   codexResetHistory: null,
+  resetForecast: null,
+  nextForecastCheck: 0,
   codexResetLimit: 10,
   loadingCodexResetHistory: false,
   codexResetError: false,
@@ -5733,6 +5735,7 @@ function render() {
   els.providerGrid.innerHTML = visibleProviders.length
     ? visibleProviders.map((provider, index) => renderProvider(provider, index, visibleProviders.length)).join("")
     : renderNoActiveProviders();
+  void refreshResetForecast();
   applyDashboardSectionOrder();
   updateProviderViewNotice(providers);
   updateProviderFilterControl(providers, visibleProviders);
@@ -8027,6 +8030,41 @@ async function saveCreditExpiry(event) {
   finally { save.disabled = false; }
 }
 
+async function refreshResetForecast() {
+  if (!els.providerGrid.querySelector(".reset-forecast") || Date.now() < state.nextForecastCheck) return;
+  state.nextForecastCheck = Date.now() + USAGE_POLL_INTERVAL_MS;
+  try {
+    const forecast = await fetchJson("/api/codex-reset-forecast", { signal: AbortSignal.timeout(8000) });
+    if (JSON.stringify(forecast) === JSON.stringify(state.resetForecast)) return;
+    state.resetForecast = forecast;
+  } catch {
+    state.resetForecast = {};
+  }
+  for (const section of els.providerGrid.querySelectorAll(".reset-forecast")) {
+    section.innerHTML = renderResetForecast();
+  }
+}
+
+function renderResetForecast() {
+  const snapshot = state.resetForecast;
+  const text = (key, params = {}) => escapeHtml(t(`resetForecast.${key}`, params));
+  const result = (name, url, data, horizon) => {
+    const checkedAt = Date.parse(data?.checkedAt);
+    const valid = Number.isFinite(data?.percent) && data.percent >= 0 && data.percent <= 100 &&
+      Date.now() - checkedAt <= 60 * 60_000 && (!data.by || Date.parse(data.by) > Date.now());
+    const source = `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`;
+    if (!valid) return `<div class="forecast-row">${source}<span>${text(snapshot ? "unavailable" : "loading")}</span></div>`;
+    return `<div class="forecast-row">
+      <div><strong>${horizon}</strong><span>${source} · ${text("checked", { time: formatHourMinute(checkedAt) })}</span></div>
+      <bdi>${escapeHtml(formatPercent(data.percent))}</bdi>
+    </div>`;
+  };
+  return `<h3>${text("title")}</h3>
+    ${result("Codex Reset Watch", "https://codexresetwatch.com/", snapshot?.watch, text("within"))}
+    ${result("GPT Resets", "https://gpt-resets.com/", snapshot?.gptResets, text("by", { time: formatDateTime(snapshot?.gptResets?.by) }))}
+    <p>${text("hint")}</p>`;
+}
+
 function renderLimitBars(provider) {
   const rows = provider.limitRows?.length
     ? provider.limitRows
@@ -8037,6 +8075,8 @@ function renderLimitBars(provider) {
     <div class="limit-bars limit-bars-mode-${escapeHtml(mode)}${rows.length > 1 ? " limit-bars-grid" : ""}">
       ${renderUsageProjectionModeToggle(mode, provider.id)}
       ${rows.map((row) => `${renderLimitBar(row, provider.accent, mode)}${renderQuotaPaceCard(provider, row)}`).join("")}
+      ${(provider.providerId || provider.id) === "codex" && rows.some(isWeeklyLimit)
+        ? `<section class="reset-forecast">${renderResetForecast()}</section>` : ""}
     </div>
   `;
 }

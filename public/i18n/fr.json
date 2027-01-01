@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Réinitialisation anticipée · prévisions publiques",
+    "within": "Réinitialisation sous 48 h",
+    "by": "Annonce d’ici le {time}",
+    "checked": "Mise à jour le {time}",
+    "unavailable": "Indisponible",
+    "loading": "Chargement…",
+    "hint": "Ces estimations sont générales. Elles ne modifient pas la date de votre réinitialisation habituelle."
+  },
   "manualResets": {
     "credit": "Crédit de réinitialisation",
     "title": "Réinitialisations manuelles",

@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Ranije poništavanje · javne prognoze",
+    "within": "Poništavanje u roku od 48 sati",
+    "by": "Najava do {time}",
+    "checked": "Stanje u {time}",
+    "unavailable": "Nije dostupno",
+    "loading": "Učitavanje…",
+    "hint": "Procjene su općenite. Ne mijenjaju vaš redovni termin poništavanja."
+  },
   "manualResets": {
     "credit": "Kredit za ponovno postavljanje",
     "title": "Ručna poništavanja",

@@ -1479,6 +1479,15 @@
     "actionFailed": "Sync action failed: {message}",
     "fallbackLocal": "Private sync is unavailable; showing local data. {message}"
   },
+  "resetForecast": {
+    "title": "Korai visszaállítás · nyilvános előrejelzések",
+    "within": "Visszaállítás 48 órán belül",
+    "by": "Bejelentés eddig: {time}",
+    "checked": "Frissítve: {time}",
+    "unavailable": "Nem érhető el",
+    "loading": "Betöltés…",
+    "hint": "A becslések általánosak. Nem változtatják meg a rendszeres visszaállítás időpontját."
+  },
   "manualResets": {
     "credit": "Visszaállítási kredit",
     "title": "Kézi visszaállítások",
