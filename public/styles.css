@@ -4427,6 +4427,14 @@ textarea {
 
 /* Quota reset history remains readable when the rest of the dashboard is rearranged. */
 .codex-reset-panel { margin-top: 14px; }
+.codex-reset-panel .reset-forecast { margin-top: 16px; gap: 12px 24px; font-size: .9rem; }
+.codex-reset-panel .forecast-row bdi { font-size: 1.5rem; }
+.reset-archive { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.reset-archive > summary { cursor: pointer; font-weight: 650; }
+@media (min-width: 760px) {
+  .codex-reset-panel .reset-forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .codex-reset-panel .reset-forecast :is(h3, p) { grid-column: 1 / -1; }
+}
 .codex-reset-panel .panel-heading { flex-wrap: wrap; gap: 12px; }
 .codex-reset-panel select { width: auto; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); }
 .reset-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }

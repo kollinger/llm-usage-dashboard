@@ -1163,6 +1163,8 @@
     "causeInferred": "Inferido",
     "causeSummary": "Causas: {manual} cupón · {provider} OpenAI (inferido) · {scheduled} programado · {unknown} desconocida",
     "causeNote": "Un reinicio anticipado no identifica la causa. OpenAI solo se infiere si el inventario completo de cupones no cambia durante un reinicio de cuota observado de cerca. Los registros antiguos no separan reinicios manuales de OpenAI. Se desconoce quién lo activó.",
+    "archive": "Archivo sin ID de cuenta",
+    "archiveNote": "Estas mediciones no incluyen un ID de cuenta. Se analizan por separado y no indican que haya una segunda cuenta.",
     "unassigned": "Sin cuenta asignada",
     "beforeReset": "Último valor antes del reinicio",
     "latest": "Última medición: {percent}% · {time}"

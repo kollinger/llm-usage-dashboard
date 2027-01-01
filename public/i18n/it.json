@@ -1163,6 +1163,8 @@
     "causeInferred": "Dedotta",
     "causeSummary": "Cause: {manual} buono · {provider} OpenAI (dedotta) · {scheduled} programmate · {unknown} sconosciute",
     "causeNote": "Un reset anticipato non identifica la causa. OpenAI viene dedotta solo quando l’inventario completo dei buoni resta invariato durante un reset della quota osservato da vicino. I vecchi log non separano i reset manuali da OpenAI. La persona che lo ha attivato è sconosciuta.",
+    "archive": "Archivio senza ID account",
+    "archiveNote": "Queste misurazioni non includono un ID account. Vengono analizzate separatamente e non indicano la presenza di un secondo account.",
     "unassigned": "Nessun account assegnato",
     "beforeReset": "Ultimo valore prima del reset",
     "latest": "Ultima misurazione: {percent}% · {time}"

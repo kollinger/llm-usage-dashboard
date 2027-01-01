@@ -5735,7 +5735,6 @@ function render() {
   els.providerGrid.innerHTML = visibleProviders.length
     ? visibleProviders.map((provider, index) => renderProvider(provider, index, visibleProviders.length)).join("")
     : renderNoActiveProviders();
-  void refreshResetForecast();
   applyDashboardSectionOrder();
   updateProviderViewNotice(providers);
   updateProviderFilterControl(providers, visibleProviders);
@@ -5804,15 +5803,24 @@ async function loadCodexResetHistory() {
 }
 
 function renderCodexResetHistory() {
-  if (els.codexResetHistory) els.codexResetHistory.innerHTML = renderCodexResetHistoryContent(state.codexResetHistory);
+  const panel = els.codexResetHistory;
+  const history = state.codexResetHistory;
+  if (panel) {
+    const archiveOpen = panel.querySelector?.(".reset-archive")?.open;
+    const showForecast = history?.accounts?.length || history?.unassigned || els.providerGrid.querySelector(".reset-forecast");
+    panel.innerHTML = (showForecast ? `<section class="reset-forecast">${renderResetForecast()}</section>` : "") +
+      renderCodexResetHistoryContent(history, archiveOpen);
+  }
+  void refreshResetForecast();
 }
 
-function renderCodexResetHistoryContent(history) {
+function renderCodexResetHistoryContent(history, archiveOpen = !history?.accounts?.length) {
   const text = (key, params = {}) => escapeHtml(t(`codexResets.${key}`, params));
   if (!history) return `<p class="empty-message">${text(state.codexResetError ? "unavailable" : "loading")}</p>`;
   if (history.accounts) {
     const sections = history.accounts.map((account) => `<section class="reset-account"><h3>${escapeHtml(account.label)}</h3>${renderCodexResetHistoryContent(account.history)}</section>`);
-    if (history.unassigned) sections.push(`<section class="reset-account"><h3>${text("unassigned")}</h3>${renderCodexResetHistoryContent(history.unassigned)}</section>`);
+    if (history.unassigned) sections.push(`<details class="reset-archive"${archiveOpen ? " open" : ""}><summary>${text("archive")}</summary>
+      <p class="reset-note">${text("archiveNote")}</p>${renderCodexResetHistoryContent(history.unassigned)}</details>`);
     return sections.length ? sections.join("") : `<p class="empty-message">${text("empty")}</p>`;
   }
   const summary = history.summary;
@@ -8031,7 +8039,7 @@ async function saveCreditExpiry(event) {
 }
 
 async function refreshResetForecast() {
-  if (!els.providerGrid.querySelector(".reset-forecast") || Date.now() < state.nextForecastCheck) return;
+  if (state.auth?.authenticated === false || Date.now() < state.nextForecastCheck || !document.querySelector(".reset-forecast")) return;
   state.nextForecastCheck = Date.now() + USAGE_POLL_INTERVAL_MS;
   try {
     const forecast = await fetchJson("/api/codex-reset-forecast", { signal: AbortSignal.timeout(8000) });
@@ -8040,7 +8048,7 @@ async function refreshResetForecast() {
   } catch {
     state.resetForecast = {};
   }
-  for (const section of els.providerGrid.querySelectorAll(".reset-forecast")) {
+  for (const section of document.querySelectorAll(".reset-forecast")) {
     section.innerHTML = renderResetForecast();
   }
 }

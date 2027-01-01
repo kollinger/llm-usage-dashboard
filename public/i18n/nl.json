@@ -1163,6 +1163,8 @@
     "causeInferred": "Afgeleid",
     "causeSummary": "Oorzaken: {manual} voucher · {provider} OpenAI (afgeleid) · {scheduled} gepland · {unknown} onbekend",
     "causeNote": "Een vroegtijdige reset toont de oorzaak niet. OpenAI wordt alleen afgeleid als de volledige voucherlijst onveranderd blijft bij een nauwkeurig waargenomen quotareset. Oude logs scheiden handmatige resets en OpenAI niet. Wie de reset activeerde, is onbekend.",
+    "archive": "Archief zonder account-ID",
+    "archiveNote": "Deze metingen bevatten geen account-ID. Ze worden apart geanalyseerd en wijzen niet op een tweede account.",
     "unassigned": "Niet aan een account toegewezen",
     "beforeReset": "Laatste meting vóór reset",
     "latest": "Laatst gemeten: {percent}% · {time}"

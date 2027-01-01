@@ -1163,6 +1163,8 @@
     "causeInferred": "Tátal",
     "causeSummary": "Cúiseanna: {manual} cúpón · {provider} OpenAI (tátal) · {scheduled} sceidealaithe · {unknown} anaithnid",
     "causeNote": "Ní léiríonn am luath an chúis. Ní dhéantar tátal faoi OpenAI ach nuair nach n-athraíonn an liosta iomlán cúpón le linn athshocrú cuóta a breathnaíodh go dlúth. Ní scarann seanlogaí athshocruithe de láimh ó OpenAI. Ní fios cé a thionscain an t-athshocrú.",
+    "archive": "Cartlann gan aitheantas cuntais",
+    "archiveNote": "Níl aitheantas cuntais ag gabháil leis na tomhais seo. Déantar anailís orthu ar leithligh agus ní thugann siad le fios go bhfuil an dara cuntas ann.",
     "unassigned": "Gan sannadh do chuntas",
     "beforeReset": "An tomhas deireanach roimh athshocrú",
     "latest": "Tomhas deireanach: {percent}% · {time}"

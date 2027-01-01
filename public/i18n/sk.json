@@ -1163,6 +1163,8 @@
     "causeInferred": "Odvodené",
     "causeSummary": "Príčiny: {manual} poukaz · {provider} OpenAI (odvodené) · {scheduled} plánované · {unknown} neznáme",
     "causeNote": "Predčasný čas neurčuje príčinu. OpenAI sa odvodzuje len vtedy, ak sa úplný zoznam poukazov nezmení pri tesne sledovanom resete kvóty. Staré záznamy nerozlišujú ručné resety a OpenAI. Osoba, ktorá reset spustila, je neznáma.",
+    "archive": "Archív bez ID účtu",
+    "archiveNote": "Tieto merania neobsahujú ID účtu. Vyhodnocujú sa samostatne a neznamenajú, že existuje druhý účet.",
     "unassigned": "Nepriradené k účtu",
     "beforeReset": "Naposledy pred resetom",
     "latest": "Posledné meranie: {percent}% · {time}"

@@ -1163,6 +1163,8 @@
     "causeInferred": "Išvada",
     "causeSummary": "Priežastys: {manual} kuponas · {provider} OpenAI (išvada) · {scheduled} suplanuota · {unknown} nežinoma",
     "causeNote": "Ankstyvas laikas neparodo priežasties. OpenAI nustatomas tik pagal išvadą, kai visas kuponų sąrašas lieka nepakitęs per atidžiai stebėtą kvotos atstatymą. Seni žurnalai neatskiria rankinių ir OpenAI atstatymų. Atstatymą inicijavęs asmuo nežinomas.",
+    "archive": "Archyvas be paskyros ID",
+    "archiveNote": "Šiuose matavimuose nėra paskyros ID. Jie analizuojami atskirai ir nereiškia, kad yra antra paskyra.",
     "unassigned": "Nepriskirta paskyrai",
     "beforeReset": "Paskutinis matavimas prieš nustatymą iš naujo",
     "latest": "Paskutinis matavimas: {percent}% · {time}"

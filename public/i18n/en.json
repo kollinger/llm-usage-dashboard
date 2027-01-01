@@ -1163,6 +1163,8 @@
     "causeInferred": "Inferred",
     "causeSummary": "Causes: {manual} credit · {provider} OpenAI (inferred) · {scheduled} scheduled · {unknown} unknown",
     "causeNote": "Early timing does not identify the cause. OpenAI is inferred only when complete credit inventories stay unchanged across a closely observed quota reset. Historical logs cannot separate manual and OpenAI resets. The person who triggered a reset is unknown.",
+    "archive": "Archive without account IDs",
+    "archiveNote": "These readings have no account ID. They are analyzed separately and do not indicate a second account.",
     "unassigned": "Not assigned to an account",
     "beforeReset": "Last before reset",
     "latest": "Last measured: {percent}% · {time}"

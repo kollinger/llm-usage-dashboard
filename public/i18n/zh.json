@@ -1163,6 +1163,8 @@
     "causeInferred": "推断",
     "causeSummary": "原因：{manual} 次重置券 · {provider} 次 OpenAI（推断）· {scheduled} 次按计划 · {unknown} 次未知",
     "causeNote": "提前重置的时间并不能说明原因。只有在密切观察到配额重置且完整重置券清单保持不变时，才推断为 OpenAI 重置。旧日志无法区分手动和 OpenAI 重置。触发重置的人仍然未知。",
+    "archive": "无账户 ID 的存档",
+    "archiveNote": "这些测量记录不含账户 ID。系统会单独分析这些记录，它们并不表示存在第二个账户。",
     "unassigned": "未分配到账户",
     "beforeReset": "重置前的最后测量",
     "latest": "最后测量：{percent}% · {time}"

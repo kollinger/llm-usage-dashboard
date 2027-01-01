@@ -1163,6 +1163,8 @@
     "causeInferred": "Abgeleitet",
     "causeSummary": "Ursachen: {manual} Gutschein · {provider} OpenAI (abgeleitet) · {scheduled} planmäßig · {unknown} unbekannt",
     "causeNote": "Vorzeitig sagt nichts über die Ursache. OpenAI wird nur abgeleitet, wenn vollständige Gutscheinbestände bei einem eng beobachteten Quota-Reset unverändert bleiben. Alte Logs trennen manuelle und OpenAI-Resets nicht. Die auslösende Person bleibt unbekannt.",
+    "archive": "Archiv ohne Kontokennung",
+    "archiveNote": "Diese Messungen enthalten keine Kontokennung. Sie werden getrennt ausgewertet und sind kein Hinweis auf ein zweites Konto.",
     "unassigned": "Keinem Konto zugeordnet",
     "beforeReset": "Zuletzt vor Reset",
     "latest": "Zuletzt gemessen: {percent}% · {time}"

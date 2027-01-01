@@ -82,6 +82,14 @@ for (const provider of ['"codex"', '"gpt-fixture", "codex"']) {
 }
 assert.doesNotMatch(vm.runInContext('bars("claudeCode")', context), /reset-forecast/);
 assert.doesNotMatch(vm.runInContext('bars("codex", "codex", { key: "fiveHour", windowMinutes: 300, usedPercent: 10 })', context), /reset-forecast/);
+const historyPanel = vm.runInContext(`
+  state.nextForecastCheck = Infinity;
+  state.codexResetHistory = { accounts: [{ label: "Account", history: null }] };
+  renderCodexResetHistory();
+  els.codexResetHistory.innerHTML;
+`, context);
+assert.match(historyPanel, /^<section class="reset-forecast">/);
+assert.match(historyPanel, /Reset within 48 hours[\s\S]*0%[\s\S]*Announcement by[\s\S]*79%[\s\S]*Account/);
 const partial = vm.runInContext("state.resetForecast = { watch: first.watch }; renderResetForecast()", context);
 assert.match(partial, /Not available/);
 assert.match(partial, /<bdi>0%<\/bdi>/);

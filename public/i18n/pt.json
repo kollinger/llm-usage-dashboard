@@ -1163,6 +1163,8 @@
     "causeInferred": "Inferida",
     "causeSummary": "Causas: {manual} cupão · {provider} OpenAI (inferida) · {scheduled} programadas · {unknown} desconhecidas",
     "causeNote": "Uma reposição antecipada não identifica a causa. OpenAI só é inferida quando o inventário completo de cupões fica inalterado durante uma reposição de quota observada de perto. Os registos antigos não separam reposições manuais de OpenAI. A pessoa que a iniciou é desconhecida.",
+    "archive": "Arquivo sem ID de conta",
+    "archiveNote": "Estas medições não incluem um ID de conta. São analisadas em separado e não indicam a existência de uma segunda conta.",
     "unassigned": "Sem conta atribuída",
     "beforeReset": "Último valor antes da reposição",
     "latest": "Última medição: {percent}% · {time}"
