@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.14.0-preview.4 - 2027-01-02
+
+### Fixed
+
+- Save and restore encrypted device histories even when the file exceeds the JavaScript string size limit. Large histories can now survive an app restart without falling back to an older snapshot.
+
+### Versioning
+
+- Follow-up preview for a storage fix. Existing encrypted files and the device sync protocol keep their original formats.
+
 ## 1.14.0-preview.3 - 2027-01-02
 
 ### Fixed
