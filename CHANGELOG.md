@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.14.0-preview.3 - 2027-01-02
+
+### Fixed
+
+- Prevent the desktop app from crashing when a large usage history refreshes. The app now transfers events to and from its background process in small batches.
+
+### Versioning
+
+- Follow-up preview for a desktop stability fix. Existing history, device sync data and quota calculations are unchanged.
+
 ## 1.14.0-preview.2 - 2027-01-01
 
 ### Fixed
