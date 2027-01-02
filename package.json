@@ -1,6 +1,6 @@
 {
   "name": "llm-usage-dashboard",
-  "version": "1.14.0-preview.3",
+  "version": "1.14.0-preview.4",
   "private": true,
   "description": "Local dashboard for Codex, OpenAI, Anthropic/Claude, Gemini, and local LLM token usage.",
   "author": {
@@ -42,6 +42,7 @@
     "test:sync-smoke": "node test/sync-api.test.mjs"
   },
   "dependencies": {
+    "@discoveryjs/json-ext": "1.1.0",
     "builder-util-runtime": "9.7.0",
     "electron-updater": "^6.8.9",
     "express": "^4.19.2",

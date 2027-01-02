@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const fsp = require("node:fs/promises");
-const { writePrivateJson, writePrivateEncryptedJson } = require("../lib/private-json-file");
+const { writePrivateJson, writePrivateEncryptedJson, readPrivateEncryptedJson } = require("../lib/private-json-file");
 const temporary = await fsp.mkdtemp(path.join(os.tmpdir(), "llm-private-json-"));
 const file = path.join(temporary, "nested", "snapshot.json");
 const realWrite = fsp.writeFile;
@@ -30,6 +30,16 @@ try {
     await writePrivateEncryptedJson(file, packet);
     assert.equal(await fsp.readFile(file, "utf8"), JSON.stringify(packet), "existing encrypted JSON format must stay byte-identical");
   }
+  for (const length of [0, 1, 2, 49151, 49152, 49153, 131077]) {
+    const packet = { nonce: "fixture", body: Buffer.alloc(length, "Prüfung 🧪"), tag: "fixture" };
+    await writePrivateEncryptedJson(file, packet);
+    const expected = JSON.stringify({ ...packet, body: packet.body.toString("base64") });
+    assert.equal(await fsp.readFile(file, "utf8"), expected, "base64 must only be padded at the end");
+    assert.deepEqual(await readPrivateEncryptedJson(file), packet);
+  }
+  const truncated = path.join(temporary, "truncated.json");
+  await realWrite(truncated, '{"nonce":"fixture","body":"abc');
+  await assert.rejects(readPrivateEncryptedJson(truncated), /invalid_packet/);
   if (process.platform !== "win32") assert.equal((await fsp.stat(file)).mode & 0o777, 0o600);
   const before = await fsp.readFile(file, "utf8");
   fsp.writeFile = async () => { throw new Error("fixture_write_failure"); };
