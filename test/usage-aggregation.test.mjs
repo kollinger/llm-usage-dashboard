@@ -8,6 +8,29 @@ const require = createRequire(import.meta.url);
 const { createUsageAggregation } = require("../lib/usage-aggregation");
 const { createTimedCache, readThroughCache, _test } = require("../server");
 
+const { createHistoryChannel } = require("../lib/usage-aggregation-ipc");
+
+// Mix empty and non-empty origins, and require an acknowledgement before the
+// next batch. A truncated transfer must never publish a partial history.
+{
+  const queue = [];
+  const sender = createHistoryChannel((packet) => queue.push(structuredClone(packet)));
+  const receiver = createHistoryChannel((ack) => queue.push(ack));
+  const rows = Array.from({ length: 5000 }, (_, i) => ({ i, title: "Ä 🧪" }));
+  const request = { id: 1, providers: [{ _usageEvents: [] }, { _usageEvents: rows }],
+    updates: [{ events: rows.slice(0, 3) }, { events: [] }] };
+  sender.send(request);
+  let result;
+  while (queue.length) {
+    assert.equal(queue.length, 1);
+    const packet = queue.shift();
+    if (packet.historyAck) sender.receive(packet);
+    else result = receiver.receive(packet);
+  }
+  assert.deepEqual(result, request);
+  assert.throws(() => receiver.receive({ id: 2, updates: [{ events: 1 }] }), /incomplete_usage_history/);
+}
+
 assert.doesNotThrow(() => _test.buildLocalAggregate([], {
   snapshots: [{ get events() { throw new Error("quota-only installation must not scan remote history synchronously"); }, device: { id: "a".repeat(32) } }]
 }));
